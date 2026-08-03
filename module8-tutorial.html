@@ -1,0 +1,1248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 8 — Quantum Data Encoding | QML Curriculum</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="modules-registry.js"></script>
+<style>
+:root{
+  --bg:#070b14; --bg-2:#0b111f; --panel:#0e1526; --panel-2:#101a2e;
+  --line:rgba(148,178,224,0.14); --line-strong:rgba(148,178,224,0.28);
+  --ink:#e9eef8; --ink-dim:#9fb0c9; --ink-faint:#5f7089;
+  --cyan:#5ad1e6; --cyan-dim:rgba(90,209,230,0.14);
+  --violet:#b39bff; --violet-dim:rgba(179,155,255,0.14);
+  --amber:#f2a341; --amber-dim:rgba(242,163,65,0.14);
+  --green:#5ee6a0; --green-dim:rgba(94,230,160,0.14);
+  --red:#f2726a; --red-dim:rgba(242,114,106,0.14);
+  --blue:#4fa3f7;
+  --serif:'Fraunces', Georgia, serif; --sans:'Inter', -apple-system, sans-serif; --mono:'JetBrains Mono','Courier New',monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg); color:var(--ink); font-family:var(--sans); line-height:1.7;}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto !important;}}
+
+.progress-rail{position:fixed; top:0; left:0; right:0; height:3px; background:var(--line); z-index:100;}
+.progress-fill{height:100%; width:0%; background:linear-gradient(90deg,var(--cyan),var(--violet),var(--amber)); transition:width .1s linear;}
+
+header{position:sticky; top:3px; z-index:60; backdrop-filter:blur(14px); background:rgba(7,11,20,0.82); border-bottom:1px solid var(--line);}
+.nav-wrap{max-width:1280px; margin:0 auto; padding:14px 32px; display:flex; align-items:center; justify-content:space-between; gap:20px;}
+.back-link{display:flex; align-items:center; gap:8px; color:var(--ink-dim); text-decoration:none; font-family:var(--mono); font-size:12.5px; letter-spacing:0.04em; transition:color .2s;}
+.back-link:hover{color:var(--cyan);}
+.crumb{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint); letter-spacing:0.06em; text-transform:uppercase;}
+.crumb b{color:var(--violet);}
+.xp-badge{display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:12.5px; border:1px solid var(--line-strong); border-radius:100px; padding:7px 16px; color:var(--amber); background:var(--amber-dim);}
+
+.layout{max-width:1280px; margin:0 auto; padding:52px 32px 120px; display:grid; grid-template-columns:260px 1fr; gap:56px;}
+.sidebar{position:sticky; top:80px; align-self:start; height:fit-content; max-height:calc(100vh - 100px); overflow-y:auto;}
+.side-title{font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:16px;}
+.side-list{list-style:none; display:flex; flex-direction:column; gap:1px;}
+.side-list a{display:flex; align-items:center; gap:10px; text-decoration:none; color:var(--ink-dim); font-size:12.5px; padding:8px 12px; border-radius:8px; border-left:2px solid transparent; transition:background .2s, color .2s, border-color .2s;}
+.side-list a:hover{background:var(--panel);}
+.side-list a.active{color:var(--ink); background:var(--panel); border-left-color:var(--cyan);}
+.side-dot{width:7px; height:7px; border-radius:50%; background:#2a3550; flex-shrink:0; transition:background .3s;}
+.side-dot.done{background:var(--green); box-shadow:0 0 6px var(--green);}
+.side-dot.warn{background:var(--amber); box-shadow:0 0 6px var(--amber);}
+
+.tut-hero{margin-bottom:44px;}
+.module-eyebrow{display:inline-flex; align-items:center; gap:8px; border:1px solid var(--line-strong); border-radius:100px; padding:7px 16px; font-family:var(--mono); font-size:11px; letter-spacing:0.12em; text-transform:uppercase; color:var(--violet); background:var(--violet-dim); margin-bottom:20px;}
+.tut-hero h1{font-family:var(--serif); font-weight:600; font-size:clamp(32px,4vw,46px); line-height:1.1; letter-spacing:-0.01em;}
+.tut-hero p.lede{margin-top:16px; color:var(--ink-dim); font-size:16px; max-width:660px;}
+.chip-row{display:flex; gap:8px; margin-top:22px; flex-wrap:wrap;}
+.chip{font-family:var(--mono); font-size:10.5px; letter-spacing:0.04em; color:var(--ink-faint); border:1px solid var(--line); padding:5px 11px; border-radius:100px;}
+
+.character-card{margin-top:28px; display:flex; gap:18px; align-items:center; padding:20px 22px; background:linear-gradient(120deg, rgba(179,155,255,0.08), rgba(90,209,230,0.05)); border:1px solid var(--line-strong); border-radius:14px;}
+.avatar-ring{width:56px; height:56px; border-radius:50%; flex-shrink:0; display:flex; align-items:center; justify-content:center; background:var(--panel); border:1.5px solid var(--violet); font-family:var(--serif); font-size:22px; color:var(--violet);}
+.character-card .cname{font-weight:700; font-size:14.5px; color:var(--ink);}
+.character-card .crole{font-family:var(--mono); font-size:11px; color:var(--ink-faint); margin-top:2px;}
+.character-card p{font-size:13.5px; color:var(--ink-dim); margin-top:6px;}
+
+.chapter{margin-bottom:80px; scroll-margin-top:90px;}
+.chapter-head{display:flex; align-items:center; gap:14px; margin-bottom:20px;}
+.chapter-icon{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:var(--panel); border:1px solid var(--line-strong); font-size:18px; color:var(--cyan); flex-shrink:0;}
+.chapter-num{font-family:var(--mono); font-size:12px; color:var(--ink-faint); letter-spacing:0.08em; display:block;}
+.chapter h2{font-family:var(--serif); font-weight:600; font-size:clamp(23px,2.8vw,30px); letter-spacing:-0.01em;}
+
+.story-panel{position:relative; margin:18px 0 24px; padding:22px 26px 22px 52px; border-radius:12px; background:var(--panel); border:1px solid var(--line); border-left:3px solid var(--violet); font-family:var(--serif); font-style:italic; font-size:15.5px; color:var(--ink-dim); line-height:1.75;}
+.story-panel::before{content:'\201C'; position:absolute; left:16px; top:8px; font-size:38px; color:var(--violet); font-style:normal; opacity:0.6;}
+.story-panel b{color:var(--ink); font-style:normal;}
+
+.chapter > p.body-text{color:var(--ink-dim); font-size:15px; margin-bottom:16px;}
+.chapter > p.body-text b{color:var(--ink); font-weight:600;}
+.chapter ul.points{margin:16px 0 20px 0; padding-left:0; list-style:none; display:flex; flex-direction:column; gap:10px;}
+.chapter ul.points li{display:flex; gap:10px; font-size:14px; color:var(--ink-dim); padding:12px 14px; background:var(--panel); border:1px solid var(--line); border-radius:10px;}
+.chapter ul.points li::before{content:'\25C6'; color:var(--violet); font-size:8px; margin-top:5px; flex-shrink:0;}
+.callout{margin:22px 0; padding:16px 18px; border-radius:10px; border-left:3px solid var(--cyan); background:var(--cyan-dim); font-size:13.5px; color:var(--ink-dim);}
+.callout b{color:var(--ink);}
+.callout.warn{border-left-color:var(--amber); background:var(--amber-dim);}
+
+.spotlight{display:flex; align-items:center; gap:14px; margin:22px 0; padding:16px 18px; border-radius:12px; background:var(--amber-dim); border:1px solid rgba(242,163,65,0.35);}
+.spotlight .sicon{font-size:20px; color:var(--amber); flex-shrink:0;}
+.spotlight .stext{font-size:12.5px; color:var(--ink-dim);}
+.spotlight .stext b{color:var(--amber); font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; display:block; margin-bottom:3px;}
+
+.visual-box{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; margin:24px 0; overflow-x:auto;}
+.visual-label{font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:16px; display:flex; align-items:center; justify-content:space-between;}
+
+.code-block{background:var(--bg); border:1px solid var(--line); border-radius:10px; padding:16px 18px; font-family:var(--mono); font-size:12.5px; line-height:1.7; overflow-x:auto; margin-top:14px;}
+.code-block .kw{color:var(--violet);}
+.code-block .fn{color:var(--cyan);}
+.code-block .cm{color:var(--ink-faint);}
+.code-block .st{color:var(--green);}
+.code-block .nm{color:var(--amber);}
+
+/* generic slider row, reused across several chapters */
+.ctrl-row{display:flex; align-items:center; gap:16px; margin-bottom:20px; flex-wrap:wrap;}
+.ctrl-row label{font-family:var(--mono); font-size:12px; color:var(--ink-dim);}
+.ctrl-row input[type=range]{width:200px; accent-color:var(--cyan);}
+.ctrl-readout{font-family:var(--serif); font-size:18px; color:var(--cyan); min-width:44px; display:inline-block; text-align:center;}
+
+/* Ch1: encoding preview grid (flip cards) */
+.encoding-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:12px;}
+.enc-card{perspective:1000px; height:120px; cursor:pointer;}
+.enc-inner{position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d;}
+.enc-card.flipped .enc-inner{transform:rotateY(180deg);}
+.enc-face{position:absolute; inset:0; backface-visibility:hidden; border-radius:12px; padding:14px; display:flex; flex-direction:column; justify-content:center; border:1px solid var(--line-strong);}
+.enc-front{background:var(--panel-2);}
+.enc-front .en{font-family:var(--mono); font-size:9.5px; color:var(--ink-faint); margin-bottom:4px;}
+.enc-front h6{font-size:13px; font-weight:700; color:var(--ink);}
+.enc-back{background:var(--panel); transform:rotateY(180deg); font-size:11.5px; color:var(--ink-dim); line-height:1.5;}
+@media (max-width:760px){.encoding-grid{grid-template-columns:1fr 1fr;}}
+@media (max-width:480px){.encoding-grid{grid-template-columns:1fr;}}
+
+/* Ch2: bit-to-qubit mapper */
+.bit-row{display:flex; gap:10px; margin-bottom:22px; flex-wrap:wrap;}
+.bit-toggle{width:44px; height:44px; border-radius:10px; border:1.5px solid var(--line-strong); background:var(--panel-2); color:var(--ink-dim); font-family:var(--mono); font-size:16px; font-weight:700; cursor:pointer; transition:all .2s;}
+.bit-toggle.on{background:var(--cyan-dim); border-color:var(--cyan); color:var(--cyan);}
+.qubit-lines{display:flex; flex-direction:column; gap:8px; min-width:520px;}
+.qline{display:grid; grid-template-columns:50px 1fr 40px; align-items:center; gap:10px;}
+.qline .qlbl{font-family:var(--mono); font-size:11px; color:var(--ink-faint);}
+.qline .qtrack{height:2px; background:var(--line); position:relative;}
+.qline .qgatebox{position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:26px; height:26px; border-radius:6px; background:var(--red-dim); border:1px solid var(--red); color:var(--red); font-family:var(--mono); font-size:11px; display:none; align-items:center; justify-content:center;}
+.qline.on .qgatebox{display:flex;}
+.qline .qres{font-family:var(--mono); font-size:14px; text-align:center;}
+.basis-readout{margin-top:18px; font-family:var(--mono); font-size:14px; color:var(--cyan); text-align:center; padding:14px; background:var(--panel-2); border-radius:10px; border:1px solid var(--line);}
+
+/* Ch3/Ch7: angle dial / precession */
+.dial-wrap{display:flex; justify-content:center;}
+.dial-readout{text-align:center; margin-top:12px; font-family:var(--mono); font-size:12.5px; color:var(--ink-dim);}
+
+/* Ch4: dense compare bars (reused pattern) */
+.compare-bars{display:flex; flex-direction:column; gap:14px;}
+.cbrow{display:grid; grid-template-columns:170px 1fr 70px; align-items:center; gap:14px;}
+.cbrow .cblabel{font-family:var(--mono); font-size:11.5px; color:var(--ink-dim);}
+.cbtrack{height:10px; background:var(--panel-2); border-radius:6px; overflow:hidden; border:1px solid var(--line);}
+.cbfill{height:100%; border-radius:6px; transition:width .5s ease;}
+.cbfill.standard{background:var(--amber);}
+.cbfill.dense{background:var(--cyan);}
+.cbval{font-family:var(--mono); font-size:12px; color:var(--ink); text-align:right;}
+
+/* Ch5: amplitude bars */
+.amp-sliders{display:flex; gap:14px; margin-bottom:20px; flex-wrap:wrap;}
+.amp-slider-col{display:flex; flex-direction:column; align-items:center; gap:8px;}
+.amp-slider-col input[type=range]{writing-mode:vertical-lr; direction:rtl; width:8px; height:100px; accent-color:var(--violet);}
+.amp-slider-col label{font-family:var(--mono); font-size:10.5px; color:var(--ink-faint);}
+.amp-bars{display:flex; align-items:flex-end; gap:14px; height:120px; min-width:320px; border-bottom:1px solid var(--line); padding-top:10px;}
+.amp-bar{flex:1; background:linear-gradient(180deg,var(--violet),var(--cyan)); border-radius:6px 6px 0 0; position:relative; transition:height .4s ease;}
+.amp-bar span{position:absolute; top:-20px; left:50%; transform:translateX(-50%); font-family:var(--mono); font-size:10px; color:var(--ink-faint); white-space:nowrap;}
+.qubit-savings{margin-top:18px; display:flex; gap:16px; flex-wrap:wrap;}
+.savings-card{flex:1; min-width:140px; padding:14px; background:var(--panel-2); border-radius:10px; border:1px solid var(--line); text-align:center;}
+.savings-card .sv{font-family:var(--serif); font-size:22px; color:var(--cyan); font-weight:600;}
+.savings-card .sl{font-family:var(--mono); font-size:10px; color:var(--ink-faint); margin-top:4px;}
+
+/* Ch6: interaction graph */
+.graph-wrap{display:flex; justify-content:center;}
+.graph-node{fill:var(--panel-2); stroke:var(--line-strong); stroke-width:1.4;}
+.graph-node-label{font-family:var(--mono); font-size:11px; fill:var(--ink-dim);}
+.graph-edge{stroke:var(--ink-faint); stroke-width:1; opacity:0.3; transition:opacity .3s, stroke .3s;}
+.graph-edge.on{stroke:var(--violet); opacity:1;}
+
+/* Ch8: dual distribution bars */
+.dist-pair{display:flex; gap:30px; flex-wrap:wrap;}
+.dist-col{flex:1; min-width:220px;}
+.dist-col-label{font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:10px;}
+.dist-bars{display:flex; align-items:flex-end; gap:8px; height:110px; border-bottom:1px solid var(--line);}
+.dist-bar{flex:1; border-radius:5px 5px 0 0; position:relative; transition:height .4s ease;}
+.dist-bar.classical{background:var(--amber);}
+.dist-bar.quantum{background:var(--cyan);}
+.dist-slider-row{display:flex; gap:8px; margin-top:10px;}
+.dist-slider-row input[type=range]{flex:1; accent-color:var(--amber);}
+
+/* Ch9: QRAM tree */
+.tree-wrap{display:flex; justify-content:center;}
+.tree-node{fill:var(--panel-2); stroke:var(--line-strong); stroke-width:1.4;}
+.tree-node.lit{stroke:var(--cyan); fill:var(--cyan-dim);}
+.tree-edge{stroke:var(--line-strong); stroke-width:1.4;}
+.tree-edge.lit{stroke:var(--cyan); stroke-width:2;}
+.addr-btns{display:flex; gap:8px; margin-bottom:18px; justify-content:center;}
+.addr-btn{font-family:var(--mono); font-size:12.5px; padding:9px 16px; border-radius:9px; border:1px solid var(--line-strong); background:var(--panel-2); color:var(--ink-dim); cursor:pointer; transition:all .2s;}
+.addr-btn.active{background:var(--cyan-dim); border-color:var(--cyan); color:var(--cyan);}
+
+/* Ch10: fourier plot */
+.fplot-wrap{display:flex; justify-content:center;}
+
+/* AI tutor widget (reused pattern) */
+.tutor-widget{background:var(--panel); border:1px solid var(--line-strong); border-radius:14px; padding:22px; margin:24px 0;}
+.tutor-head{display:flex; align-items:center; gap:10px; margin-bottom:6px;}
+.tutor-avatar{width:32px; height:32px; border-radius:9px; background:var(--violet-dim); color:var(--violet); display:flex; align-items:center; justify-content:center; font-size:15px;}
+.tutor-title{font-family:var(--mono); font-size:12px; letter-spacing:0.04em; color:var(--ink);}
+.tutor-note{font-size:11.5px; color:var(--ink-faint); margin-bottom:16px;}
+.tutor-questions{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
+.tutor-q-btn{font-family:var(--sans); font-size:12.5px; padding:9px 14px; border-radius:100px; border:1px solid var(--line-strong); background:var(--panel-2); color:var(--ink-dim); cursor:pointer; transition:all .2s;}
+.tutor-q-btn:hover{border-color:var(--violet); color:var(--ink);}
+.tutor-answer{display:none; padding:14px 16px; border-radius:10px; background:var(--panel-2); border-left:3px solid var(--violet); font-size:13px; color:var(--ink-dim); line-height:1.6;}
+.tutor-answer.show{display:block; animation:fadein .3s ease;}
+@keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+/* quiz (shared pattern) */
+.quiz-box{margin-top:28px; background:var(--panel); border:1px solid var(--line-strong); border-radius:14px; padding:24px;}
+.quiz-head{display:flex; align-items:center; justify-content:space-between; margin-bottom:18px;}
+.quiz-title{font-family:var(--mono); font-size:11.5px; letter-spacing:0.1em; text-transform:uppercase; color:var(--cyan); display:flex; align-items:center; gap:8px;}
+.quiz-score{font-family:var(--mono); font-size:11.5px; color:var(--ink-faint);}
+.q-item{margin-bottom:22px;}
+.q-item:last-child{margin-bottom:0;}
+.q-text{font-size:14px; font-weight:600; margin-bottom:12px; color:var(--ink);}
+.q-options{display:flex; flex-direction:column; gap:8px;}
+.q-opt{text-align:left; padding:11px 14px; border-radius:9px; border:1px solid var(--line-strong); background:var(--panel-2); color:var(--ink-dim); font-size:13px; cursor:pointer; transition:border-color .2s, background .2s, color .2s; font-family:var(--sans);}
+.q-opt:hover:not(:disabled){border-color:var(--ink-dim); color:var(--ink);}
+.q-opt.correct{border-color:var(--green); background:var(--green-dim); color:var(--green);}
+.q-opt.incorrect{border-color:var(--red); background:var(--red-dim); color:var(--red);}
+.q-opt:disabled{cursor:default;}
+.q-explain{margin-top:10px; font-size:12.5px; color:var(--ink-dim); padding:11px 14px; border-radius:8px; background:var(--panel-2); border-left:2px solid var(--cyan); display:none;}
+.q-explain.show{display:block;}
+.chapter-status{margin-top:16px; padding:10px 14px; border-radius:8px; font-family:var(--mono); font-size:11.5px; display:none; align-items:center; gap:8px;}
+.chapter-status.show{display:flex;}
+.chapter-status.mastered{background:var(--green-dim); color:var(--green); border:1px solid rgba(94,230,160,0.35);}
+.chapter-status.review{background:var(--amber-dim); color:var(--amber); border:1px solid rgba(242,163,65,0.35);}
+
+.final-assess{margin-top:20px; background:linear-gradient(180deg,var(--panel-2),var(--panel)); border:1px solid var(--line-strong); border-radius:16px; padding:34px;}
+.final-head{margin-bottom:26px;}
+.final-head .module-eyebrow{color:var(--amber); border-color:var(--line-strong); background:var(--amber-dim);}
+.final-head h2{font-family:var(--serif); font-size:clamp(26px,3vw,34px); font-weight:600;}
+.final-head p{color:var(--ink-dim); margin-top:10px; font-size:14.5px;}
+.result-panel{margin-top:28px; padding:24px; border-radius:12px; border:1px solid var(--line-strong); background:var(--bg); display:none;}
+.result-panel.show{display:block;}
+.result-top{display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:16px; margin-bottom:18px;}
+.result-score{font-family:var(--serif); font-size:44px; font-weight:600;}
+.result-badge{font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; padding:6px 14px; border-radius:100px;}
+.result-badge.pass{background:var(--green-dim); color:var(--green); border:1px solid rgba(94,230,160,0.4);}
+.result-badge.retry{background:var(--amber-dim); color:var(--amber); border:1px solid rgba(242,163,65,0.4);}
+.recommend-list{list-style:none; display:flex; flex-direction:column; gap:8px; margin-top:10px;}
+.recommend-list li{font-size:13px; color:var(--ink-dim); padding:10px 12px; background:var(--panel-2); border-radius:8px; border:1px solid var(--line);}
+.result-actions{display:flex; gap:12px; margin-top:22px; flex-wrap:wrap;}
+.btn{display:inline-flex; align-items:center; gap:8px; padding:12px 22px; border-radius:9px; font-size:13.5px; font-weight:600; text-decoration:none; cursor:pointer; border:1px solid transparent; transition:transform .2s, box-shadow .2s;}
+.btn-primary{background:var(--blue); color:#04101f;}
+.btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 26px -8px rgba(79,163,247,0.5);}
+.btn-ghost{background:transparent; border-color:var(--line-strong); color:var(--ink);}
+.btn-ghost:hover{border-color:var(--ink-dim); transform:translateY(-2px);}
+.toggle-btn{font-family:var(--mono); font-size:11px; letter-spacing:0.05em; text-transform:uppercase; padding:8px 16px; border-radius:100px; border:1px solid var(--line-strong); background:transparent; color:var(--ink-dim); cursor:pointer; transition:all .2s;}
+.toggle-btn.active{color:var(--cyan); border-color:var(--cyan); background:var(--cyan-dim);}
+
+.reveal{opacity:0; transform:translateY(24px); transition:opacity .6s ease, transform .6s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+
+/* module-to-module nav footer */
+.module-nav{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:70px; padding-top:36px; border-top:1px solid var(--line);}
+.mn-card{display:flex; flex-direction:column; gap:6px; padding:20px 22px; border-radius:14px; background:var(--panel); border:1px solid var(--line); text-decoration:none; transition:border-color .25s, transform .25s;}
+.mn-card.enabled:hover{border-color:var(--line-strong); transform:translateY(-3px);}
+.mn-card.disabled{opacity:0.5; cursor:default;}
+.mn-card.next{align-items:flex-end; text-align:right;}
+.mn-eyebrow{font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint);}
+.mn-title{font-family:var(--serif); font-size:16px; font-weight:600; color:var(--ink);}
+.mn-arrow{font-family:var(--mono); font-size:12px; color:var(--cyan);}
+@media (max-width:700px){.module-nav{grid-template-columns:1fr;}}
+
+@media (max-width:900px){
+  .layout{grid-template-columns:1fr;}
+  .sidebar{position:static; display:flex; overflow-x:auto; gap:4px; padding-bottom:10px; max-height:none;}
+  .side-list{flex-direction:row;}
+  .side-list a{white-space:nowrap;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+
+<header>
+  <div class="nav-wrap">
+    <a class="back-link" href="index.html#curriculum">← Back to Curriculum</a>
+    <div class="crumb">LEVEL 2 · INTERMEDIATE — <b>MODULE 8</b></div>
+    <div style="display:flex; align-items:center; gap:16px;">
+      <a class="back-link" href="progress-hub.html">My Progress</a>
+      <div class="xp-badge">⚡ <span id="xpCount">0</span> XP</div>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+
+  <aside class="sidebar">
+    <div class="side-title">Module 8 Chapters</div>
+    <ul class="side-list" id="sideList">
+      <li><a href="#ch1" data-target="ch1"><span class="side-dot" id="dot-ch1"></span>Why Encoding Is Everything</a></li>
+      <li><a href="#ch2" data-target="ch2"><span class="side-dot" id="dot-ch2"></span>Basis Encoding</a></li>
+      <li><a href="#ch3" data-target="ch3"><span class="side-dot" id="dot-ch3"></span>Angle Encoding</a></li>
+      <li><a href="#ch4" data-target="ch4"><span class="side-dot" id="dot-ch4"></span>Dense Angle Encoding</a></li>
+      <li><a href="#ch5" data-target="ch5"><span class="side-dot" id="dot-ch5"></span>Amplitude Encoding</a></li>
+      <li><a href="#ch6" data-target="ch6"><span class="side-dot" id="dot-ch6"></span>IQP Encoding</a></li>
+      <li><a href="#ch7" data-target="ch7"><span class="side-dot" id="dot-ch7"></span>Hamiltonian Encoding</a></li>
+      <li><a href="#ch8" data-target="ch8"><span class="side-dot" id="dot-ch8"></span>QSample Encoding</a></li>
+      <li><a href="#ch9" data-target="ch9"><span class="side-dot" id="dot-ch9"></span>QRAM</a></li>
+      <li><a href="#ch10" data-target="ch10"><span class="side-dot" id="dot-ch10"></span>Data Re-uploading</a></li>
+      <li><a href="#final" data-target="final"><span class="side-dot" id="dot-final"></span>Module Assessment</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <div class="tut-hero reveal">
+      <div class="module-eyebrow">◆ Module 8 · Intermediate</div>
+      <h1>Quantum Data Encoding</h1>
+      <p class="lede">Maya finally has a quantum circuit worth using. Now the real question: how does her actual molecule data get <i>inside</i> it? This module tours nine real ways to answer that — plus the one everyone eventually asks about and nobody has fully solved.</p>
+      <div class="chip-row">
+        <span class="chip">10 Chapters</span>
+        <span class="chip">9 Encoding Methods</span>
+        <span class="chip">30 Quick-Check Questions</span>
+        <span class="chip">1 Adaptive Assessment</span>
+        <span class="chip">~65 min</span>
+      </div>
+      <div class="character-card">
+        <div class="avatar-ring">M</div>
+        <div>
+          <div class="cname">Maya &amp; Dr. Okafor, continued</div>
+          <div class="crole">Same lab, new problem</div>
+          <p>Module 7 ended with Maya sold on the theory. Now she's staring at a spreadsheet of real molecule data and a blank quantum circuit, with no idea how one becomes the other. That's this module.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHAPTER 1 -->
+    <section class="chapter reveal" id="ch1">
+      <div class="chapter-head"><div class="chapter-icon">▽</div><div><span class="chapter-num">CHAPTER 01</span><h2>Why Encoding Is Everything</h2></div></div>
+      <div class="story-panel">Maya opens PennyLane, molecule spreadsheet in hand, ready to just <b>"put her data in."</b> Dr. Okafor stops her before she types a line. "Quantum circuits don't take CSV files," he says. "Every single number needs a deliberate, physical decision about how it becomes a qubit's state. And that decision — not the fancy trainable circuit you build afterward — is usually what decides whether your model has any chance of working."</div>
+      <p class="body-text">This is the step most beginner tutorials rush past, and it's a mistake. <b>Data encoding</b> — sometimes called a <b>quantum feature map</b> or <b>quantum embedding</b> — is the bridge between Maya's spreadsheet and an actual quantum state. Get it wrong, and no amount of clever training afterward can fix it.</p>
+      <ul class="points">
+        <li><b>It's not a technical footnote.</b> Research consistently shows the encoding choice can matter as much as, or more than, the trainable circuit that follows it.</li>
+        <li><b>Every encoding trades off the same four things:</b> qubit count needed, circuit depth (which affects noise sensitivity), how practical it is to load real data, and how expressive the resulting feature space is.</li>
+        <li><b>There's no single "best" encoding</b> — only the right encoding for your data type and your hardware budget.</li>
+        <li>This module tours <b>nine real strategies</b>, roughly in the order most QML courses and papers introduce them.</li>
+      </ul>
+      <div class="visual-box">
+        <div class="visual-label">The Encoding Menu — Tap Each Card</div>
+        <div class="encoding-grid" id="encodingGrid"></div>
+      </div>
+      <div class="callout"><b>Takeaway:</b> Before you ever train a quantum model, you make an encoding decision — and this module exists so that decision is informed, not accidental.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch1">0 / 3</div></div>
+        <div id="quiz-ch1"></div>
+        <div class="chapter-status" id="status-ch1"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section class="chapter reveal" id="ch2">
+      <div class="chapter-head"><div class="chapter-icon">▮</div><div><span class="chapter-num">CHAPTER 02</span><h2>Basis Encoding</h2></div></div>
+      <div class="story-panel">"Let's start with your simplest data," says Dr. Okafor. "Does this molecule bind — yes or no? That's just a bit." He shows Maya the most literal encoding imaginable: for every classical bit that's a 1, flip the matching qubit from <b>|0⟩</b> to <b>|1⟩</b> with an X gate. For every 0, leave it alone.</div>
+      <p class="body-text">This is <b>basis encoding</b> — mapping an n-bit binary string directly onto n qubits' computational basis states. Nothing clever, nothing lossy. Try it yourself below.</p>
+      <div class="spotlight">
+        <div class="sicon">▤</div>
+        <div class="stext"><b>Platform Feature Spotlight — Hands-on Coding Labs</b>Basis encoding is usually the first encoding written in real PennyLane code. Here's what that first line actually looks like on the live platform.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">Bit-to-Qubit Mapper — Toggle the Bits</div>
+        <div class="bit-row" id="bitRow"></div>
+        <div class="qubit-lines" id="qubitLines"></div>
+        <div class="basis-readout" id="basisReadout">|000000⟩</div>
+        <div class="code-block"><span class="cm"># PennyLane basis encoding, one X gate per 1-bit</span><br><span class="kw">def</span> <span class="fn">basis_encode</span>(bits):<br>&nbsp;&nbsp;<span class="kw">for</span> i, b <span class="kw">in</span> enumerate(bits):<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="kw">if</span> b == <span class="nm">1</span>:<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;qml.PauliX(wires=i)</div>
+      </div>
+      <ul class="points">
+        <li><b>Exact, no information loss</b> — the qubit state literally spells out the classical bit string.</li>
+        <li><b>Qubit-hungry.</b> A 64-bit feature vector costs 64 full qubits — zero compression.</li>
+        <li><b>Best fit:</b> genuinely discrete or binary data — yes/no flags, one-hot categories — not continuous measurements like bond angles.</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> Basis encoding is the "no surprises" option — perfectly faithful, but it never saves you a single qubit.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch2">0 / 3</div></div>
+        <div id="quiz-ch2"></div>
+        <div class="chapter-status" id="status-ch2"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section class="chapter reveal" id="ch3">
+      <div class="chapter-head"><div class="chapter-icon">◒</div><div><span class="chapter-num">CHAPTER 03</span><h2>Angle Encoding</h2></div></div>
+      <div class="story-panel">Maya has continuous features too — bond angles, partial charges, numbers that aren't just 0 or 1. "For these," Dr. Okafor says, "don't flip the switch. <b>Turn the dial.</b>" He rotates a qubit by an angle proportional to the feature's value instead of snapping it fully to |0⟩ or |1⟩.</div>
+      <p class="body-text"><b>Angle encoding</b> maps a classical feature <i>x</i> onto a rotation gate — typically <b>Ry(x)</b> — applied to a qubit starting at |0⟩. Drag the slider and watch the qubit's state vector actually turn.</p>
+      <div class="spotlight">
+        <div class="sicon">◐</div>
+        <div class="stext"><b>Platform Feature Spotlight — 3D Quantum Visualizations</b>This dial is a flattened slice of the full Bloch Sphere Explorer on the live platform — the real version rotates in three dimensions, not two.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">Angle Dial — Ry(θ)</div>
+        <div class="ctrl-row">
+          <label for="angleSlider">Feature value x =</label>
+          <input type="range" id="angleSlider" min="0" max="628" value="157">
+          <span class="ctrl-readout" id="angleReadout">0.50</span>
+        </div>
+        <div class="dial-wrap">
+          <svg viewBox="0 0 200 200" width="200" height="200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="94" y="16" class="q-item" font-family="JetBrains Mono" font-size="11" fill="#9fb0c9">|0⟩</text>
+            <text x="90" y="196" font-family="JetBrains Mono" font-size="11" fill="#9fb0c9">|1⟩</text>
+            <line x1="100" y1="100" x2="100" y2="20" id="angleVector" stroke="var(--cyan)" stroke-width="2.5" marker-end="url(#dot)"/>
+            <circle cx="100" cy="100" r="3" fill="var(--ink-dim)"/>
+          </svg>
+        </div>
+        <div class="dial-readout" id="dialReadout">Ry(0.50) applied to |0⟩ — mostly |0⟩, a little |1⟩</div>
+      </div>
+      <ul class="points">
+        <li><b>One feature per qubit.</b> Simple, shallow circuits — friendly to today's noisy hardware.</li>
+        <li><b>Limitation:</b> only uses a single rotation axis of each qubit's available state space — far less "data-dense" than amplitude encoding.</li>
+        <li>The most common first encoding choice in real QML experiments, precisely because it's this easy to implement.</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> Angle encoding trades data density for simplicity — a fair trade on hardware that can't handle deep circuits yet.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch3">0 / 3</div></div>
+        <div id="quiz-ch3"></div>
+        <div class="chapter-status" id="status-ch3"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section class="chapter reveal" id="ch4">
+      <div class="chapter-head"><div class="chapter-icon">◈</div><div><span class="chapter-num">CHAPTER 04</span><h2>Dense Angle Encoding</h2></div></div>
+      <div class="story-panel">"One feature per qubit is wasteful," Dr. Okafor says, tapping the whiteboard. "Each qubit actually has room for <i>two</i> independent rotations." He shows Maya how to layer a second gate — <b>Rz</b> after <b>Ry</b> — packing two features into the same qubit instead of one.</div>
+      <p class="body-text"><b>Dense angle encoding</b> extends standard angle encoding by applying two rotation gates per qubit, e.g. <b>Ry(x₁)</b> then <b>Rz(x₂)</b>. Same feature count, half the qubits.</p>
+      <div class="visual-box">
+        <div class="visual-label">Qubits Needed for N Features</div>
+        <div class="compare-bars" id="denseBars"></div>
+      </div>
+      <ul class="points">
+        <li><b>Roughly halves qubit count</b> compared to standard angle encoding, for the same amount of data.</li>
+        <li><b>Trade-off:</b> a slightly deeper circuit per qubit — two gates instead of one.</li>
+        <li>A practical middle ground between angle encoding's simplicity and amplitude encoding's extreme compactness (next chapter).</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> When qubits are the scarce resource — which, on real hardware, they always are — dense angle encoding is often the easiest upgrade to make.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch4">0 / 3</div></div>
+        <div id="quiz-ch4"></div>
+        <div class="chapter-status" id="status-ch4"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section class="chapter reveal" id="ch5">
+      <div class="chapter-head"><div class="chapter-icon">▥</div><div><span class="chapter-num">CHAPTER 05</span><h2>Amplitude Encoding</h2></div></div>
+      <div class="story-panel">"Is there a way to use even fewer qubits?" Maya asks. Dr. Okafor grins — this is the one that sounds like a magic trick the first time you see it. He shows her how to pack an entire vector into the <i>amplitudes</i> of a quantum state: a vector of length <b>2ⁿ</b> fits inside just <b>n</b> qubits.</div>
+      <p class="body-text">Play with the four sliders below — they represent a length-4 classical vector. Watch it auto-normalize into a valid quantum state spread across 2 qubits.</p>
+      <div class="spotlight">
+        <div class="sicon">▤</div>
+        <div class="stext"><b>Platform Feature Spotlight — QML Playground</b>This is a miniature version of the amplitude-encoding tool in the full QML Playground, where you'll encode real datasets and benchmark the qubit savings directly.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">Amplitude Encoder — Drag the Sliders</div>
+        <div class="amp-sliders" id="ampSliders"></div>
+        <div class="amp-bars" id="ampBars"></div>
+        <div class="qubit-savings" id="qubitSavings"></div>
+      </div>
+      <ul class="points">
+        <li><b>Extraordinary compression:</b> 1,024 numbers fit into just 10 qubits.</li>
+        <li><b>The catch:</b> preparing an arbitrary amplitude-encoded state generally needs a circuit whose depth also scales with the vector's size — and reading the data back out is limited by measurement statistics. The "free lunch" isn't entirely free.</li>
+        <li>Still one of the most-cited encoding strategies in QML papers, precisely because of this theoretical compactness.</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> Amplitude encoding is the most qubit-efficient method in this module — and the one where "efficient on paper" and "efficient to actually prepare" pull in different directions.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch5">0 / 3</div></div>
+        <div id="quiz-ch5"></div>
+        <div class="chapter-status" id="status-ch5"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section class="chapter reveal" id="ch6">
+      <div class="chapter-head"><div class="chapter-icon">✦</div><div><span class="chapter-num">CHAPTER 06</span><h2>IQP Encoding</h2></div></div>
+      <div class="story-panel">"What if the encoding itself did some of the thinking?" Dr. Okafor asks. He introduces something stranger: <b>IQP encoding</b>, where not just individual features but their <i>pairwise products</i> get baked directly into the quantum state's phase.</div>
+      <p class="body-text"><b>Instantaneous Quantum Polynomial (IQP) encoding</b> applies a layer of Hadamards, then diagonal phase gates whose angles depend on products of features — capturing feature <i>interactions</i> directly in the encoding step, not just raw values.</p>
+      <div class="spotlight">
+        <div class="sicon">▧</div>
+        <div class="stext"><b>Platform Feature Spotlight — Research Hub</b>IQP encoding comes straight from a real 2019 paper (Havlíček et al.) on the Research Hub's reading list — one of the first real-hardware demonstrations of a quantum-enhanced feature space.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">Feature Interaction Graph <button class="toggle-btn active" id="btnToggleEdges" onclick="toggleGraphEdges()">Toggle Interactions</button></div>
+        <div class="graph-wrap">
+          <svg viewBox="0 0 360 220" width="360" id="graphSvg"></svg>
+        </div>
+      </div>
+      <ul class="points">
+        <li><b>Captures interactions:</b> angle encoding only sees x₁, x₂, x₃... individually — IQP also sees x₁·x₂, x₁·x₃, and so on, encoded as phase.</li>
+        <li><b>Believed classically hard to simulate</b> (Shepherd–Bremner) — the theoretical basis of an early real-hardware quantum-kernel classification demo.</li>
+        <li><b>The honest caveat:</b> "hard to simulate classically" doesn't automatically mean "better real-world ML performance" — remember Module 7's hype-o-meter.</li>
+        <li>Popular in quantum kernel methods, which you previewed in Module 6 and will use directly in Module 9.</li>
+      </ul>
+      <div class="callout warn"><b>Careful:</b> "Classically hard to simulate" is a statement about computational complexity, not a guarantee of a machine-learning edge on real data.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch6">0 / 3</div></div>
+        <div id="quiz-ch6"></div>
+        <div class="chapter-status" id="status-ch6"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section class="chapter reveal" id="ch7">
+      <div class="chapter-head"><div class="chapter-icon">⚛</div><div><span class="chapter-num">CHAPTER 07</span><h2>Hamiltonian Encoding</h2></div></div>
+      <div class="story-panel">"Sometimes," Dr. Okafor says, "your data doesn't want to be a rotation angle or an amplitude. It wants to be a <i>force</i>." He introduces <b>Hamiltonian encoding</b>: letting the data set the parameters of the physical Hamiltonian that governs how the qubits evolve over time.</div>
+      <p class="body-text">Hamiltonian encoding embeds data into the coefficients of a Hamiltonian <b>H(x)</b>, then evolves the state under <b>e^(−iH(x)t)</b>. Drag the slider — it plays the role of a coupling strength pulled straight from data — and watch the state precess faster or slower.</p>
+      <div class="visual-box">
+        <div class="visual-label">Data-Driven Precession <button class="toggle-btn active" id="playHamBtn" onclick="toggleHamiltonianPlay()">▶ Play</button></div>
+        <div class="ctrl-row">
+          <label for="hamSlider">Coupling strength (from data) =</label>
+          <input type="range" id="hamSlider" min="1" max="10" value="4">
+          <span class="ctrl-readout" id="hamReadout">4</span>
+        </div>
+        <div class="dial-wrap">
+          <svg viewBox="0 0 200 200" width="200" height="200">
+            <circle cx="100" cy="100" r="80" fill="none" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <line x1="100" y1="100" x2="100" y2="20" id="hamVector" stroke="var(--amber)" stroke-width="2.5"/>
+            <circle cx="100" cy="100" r="3" fill="var(--ink-dim)"/>
+          </svg>
+        </div>
+        <div class="dial-readout">Higher coupling strength → faster precession under e^(−iH(x)t)</div>
+      </div>
+      <ul class="points">
+        <li><b>Natural fit for genuinely physical data</b> — molecular Hamiltonians, interaction strengths, coupling constants — exactly Maya's kind of chemistry data.</li>
+        <li>Connects directly to <b>quantum simulation and VQE</b>, which return in Module 9's algorithm list and Module 11's advanced applications.</li>
+        <li><b>More hardware-demanding:</b> accurately simulating time evolution typically needs deeper circuits (via Trotterization).</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> This is the one encoding that isn't really a "trick" — it's the data behaving like actual physics, which is exactly why it fits chemistry problems so well.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch7">0 / 3</div></div>
+        <div id="quiz-ch7"></div>
+        <div class="chapter-status" id="status-ch7"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section class="chapter reveal" id="ch8">
+      <div class="chapter-head"><div class="chapter-icon">▦</div><div><span class="chapter-num">CHAPTER 08</span><h2>QSample Encoding</h2></div></div>
+      <div class="story-panel">Dr. Okafor pulls up something different: not a single data point, but a whole spread of outcomes. "What if what you care about is a <i>distribution</i>, not one number?" <b>QSample encoding</b>, he explains, embeds a classical probability distribution directly into a quantum state's measurement probabilities.</div>
+      <p class="body-text">Drag the bars on the left to shape a classical probability distribution. Watch the right side — the "matching" quantum state — mirror it automatically, because that's exactly what QSample encoding guarantees.</p>
+      <div class="visual-box">
+        <div class="visual-label">Classical Distribution → Matching Quantum State</div>
+        <div class="dist-pair">
+          <div class="dist-col">
+            <div class="dist-col-label">Classical Probability P(x)</div>
+            <div class="dist-bars" id="distClassical"></div>
+            <div class="dist-slider-row" id="distSliders"></div>
+          </div>
+          <div class="dist-col">
+            <div class="dist-col-label">Quantum |amplitude|² Match</div>
+            <div class="dist-bars" id="distQuantum"></div>
+          </div>
+        </div>
+      </div>
+      <ul class="points">
+        <li><b>Goal:</b> prepare a state where measuring it reproduces a target classical distribution — the squared amplitude of each basis state matches its classical probability.</li>
+        <li>Related to state-preparation routines like the <b>Grover–Rudolph method</b>.</li>
+        <li><b>Useful whenever an algorithm needs to "start from" a real distribution</b> — risk models in finance, population distributions in epidemiology-style data.</li>
+        <li><b>Not the same as amplitude encoding:</b> amplitude encoding cares about raw vector values; QSample encoding specifically targets reproducing a probability distribution on measurement.</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> If your data already looks like "here's how likely each outcome is," QSample encoding is the most direct route into a quantum state.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch8">0 / 3</div></div>
+        <div id="quiz-ch8"></div>
+        <div class="chapter-status" id="status-ch8"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section class="chapter reveal" id="ch9">
+      <div class="chapter-head"><div class="chapter-icon">▧</div><div><span class="chapter-num">CHAPTER 09</span><h2>QRAM — The Loading Problem</h2></div></div>
+      <div class="story-panel">Maya asks the obvious next question: "Great — so how do I actually get my <i>thousands of rows</i> of molecule data into any of these encodings, fast?" Dr. Okafor's tone shifts. "That's the question the whole field is still wrestling with. It's called QRAM. And it isn't solved yet."</div>
+      <p class="body-text"><b>QRAM (Quantum Random Access Memory)</b> is a proposed architecture for loading classical data into superposition efficiently — addressing multiple memory cells at once and retrieving their contents in superposition. Toggle the address bits below to see how a QRAM tree is supposed to route to one memory cell.</p>
+      <div class="spotlight">
+        <div class="sicon">✺</div>
+        <div class="stext"><b>Platform Feature Spotlight — AI-Powered Quantum Tutor</b>QRAM confuses almost everyone the first time. Try the tutor demo below — a preview of the full AI Quantum Tutor available on every page of the live platform.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">QRAM Address Tree</div>
+        <div class="addr-btns" id="addrBtns"></div>
+        <div class="tree-wrap">
+          <svg viewBox="0 0 360 180" width="360" id="treeSvg"></svg>
+        </div>
+      </div>
+      <div class="tutor-widget">
+        <div class="tutor-head"><div class="tutor-avatar">✺</div><div class="tutor-title">Ask the Quantum Tutor</div></div>
+        <div class="tutor-note">Demo preview — tap a question below.</div>
+        <div class="tutor-questions" id="tutorQuestions"></div>
+        <div class="tutor-answer" id="tutorAnswer"></div>
+      </div>
+      <ul class="points">
+        <li>Many "quantum advantage" claims for QML — including some readings of amplitude encoding's compactness — quietly <b>assume fast, efficient QRAM access</b> as a prerequisite. That assumption is genuinely contested.</li>
+        <li>The proposed <b>"bucket-brigade" architecture</b> requires physical components that scale with dataset size, and remains largely theoretical at useful scale on real hardware today.</li>
+        <li>This is one of the field's honest open problems — not a solved supporting technology.</li>
+      </ul>
+      <div class="callout warn"><b>Careful:</b> Every time a paper's speedup claim leans on "assume QRAM access," that assumption is doing real, unresolved work.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch9">0 / 3</div></div>
+        <div id="quiz-ch9"></div>
+        <div class="chapter-status" id="status-ch9"></div>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section class="chapter reveal" id="ch10">
+      <div class="chapter-head"><div class="chapter-icon">〰</div><div><span class="chapter-num">CHAPTER 10</span><h2>Data Re-uploading</h2></div></div>
+      <div class="story-panel">Dr. Okafor saves his favorite trick for last. "What if, instead of one clever encoding, you just... encode the data again? And again?" He shows Maya <b>data re-uploading</b> — repeating the encoding step multiple times throughout a circuit, interleaved with trainable layers.</div>
+      <p class="body-text">Drag the layer slider — each added layer is another pass of "encode, then train" stitched into the same small circuit. Watch the function it can represent get visibly richer.</p>
+      <div class="spotlight">
+        <div class="sicon">⌗</div>
+        <div class="stext"><b>Platform Feature Spotlight — Quantum Circuit Simulator</b>Building a re-uploading circuit is a two-minute drag-and-drop exercise in the full Circuit Simulator — repeat the same encoding block, add a trainable layer, repeat again.</div>
+      </div>
+      <div class="visual-box">
+        <div class="visual-label">Re-uploading Layers → Expressivity</div>
+        <div class="ctrl-row">
+          <label for="layerSlider">Re-uploading layers =</label>
+          <input type="range" id="layerSlider" min="1" max="6" value="1">
+          <span class="ctrl-readout" id="layerReadout">1</span>
+        </div>
+        <div class="fplot-wrap">
+          <svg viewBox="0 0 460 160" width="460" height="160" id="fourierSvg">
+            <line x1="10" y1="80" x2="450" y2="80" stroke="var(--line)" stroke-width="1"/>
+          </svg>
+        </div>
+        <div class="dial-readout" id="layerReadoutText">1 layer — a single, simple wave. This is roughly what one Ry(x) rotation can express.</div>
+      </div>
+      <ul class="points">
+        <li><b>Not one pass — several.</b> Data-encoding gates and trainable parameterized gates alternate, repeated across layers in a single circuit.</li>
+        <li><b>Surprising theoretical result</b> (Schuld et al.): a single-qubit circuit with enough re-uploading layers can approximate any bounded function — each layer effectively adds another frequency term to a Fourier-series-like expansion.</li>
+        <li><b>Practical payoff:</b> boosts a circuit's expressivity without needing more qubits — genuinely valuable on today's small NISQ devices.</li>
+        <li><b>Ties the whole module together:</b> any encoding from this chapter list — angle, amplitude, IQP — can be re-uploaded for extra expressive power.</li>
+      </ul>
+      <div class="callout"><b>Takeaway:</b> When you can't add more qubits, add more passes. Data re-uploading is proof that a circuit's "size" isn't the only thing that determines what it can learn.</div>
+
+      <div class="quiz-box">
+        <div class="quiz-head"><div class="quiz-title">◈ Quick Check</div><div class="quiz-score" id="score-ch10">0 / 3</div></div>
+        <div id="quiz-ch10"></div>
+        <div class="chapter-status" id="status-ch10"></div>
+      </div>
+    </section>
+
+    <!-- FINAL ASSESSMENT -->
+    <section class="chapter reveal" id="final">
+      <div class="final-assess">
+        <div class="final-head">
+          <div class="module-eyebrow">◆ Adaptive Assessment</div>
+          <h2>Module 8 Assessment</h2>
+          <p>Ten synthesis questions, one per chapter. Your result adapts to your whole session — chapters where you struggled above get flagged for review here, regardless of how this final round goes.</p>
+        </div>
+        <div id="quiz-final"></div>
+        <div class="result-panel" id="resultPanel">
+          <div class="result-top">
+            <div>
+              <div class="result-score" id="resultScore">0%</div>
+              <div class="quiz-score" id="resultDetail">0 / 10 correct</div>
+            </div>
+            <div class="result-badge" id="resultBadge"></div>
+          </div>
+          <div id="recommendWrap"></div>
+          <div class="result-actions">
+            <a href="index.html#curriculum" class="btn btn-ghost">← Back to Curriculum</a>
+            <a href="#" class="btn btn-primary" id="continueBtn">Continue to Module 9 →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="module-nav" id="moduleNav"></div>
+
+  </main>
+</div>
+
+<script>
+/* ---------------- state ---------------- */
+let state = { xp:0, chapters:{
+  ch1:{correct:0,total:3,done:false}, ch2:{correct:0,total:3,done:false}, ch3:{correct:0,total:3,done:false},
+  ch4:{correct:0,total:3,done:false}, ch5:{correct:0,total:3,done:false}, ch6:{correct:0,total:3,done:false},
+  ch7:{correct:0,total:3,done:false}, ch8:{correct:0,total:3,done:false}, ch9:{correct:0,total:3,done:false},
+  ch10:{correct:0,total:3,done:false}
+}, finalDone:false };
+try{ const saved = localStorage.getItem('qml_module8_state'); if(saved) state = JSON.parse(saved); }catch(e){}
+function saveState(){ try{ localStorage.setItem('qml_module8_state', JSON.stringify(state)); }catch(e){} }
+function addXP(n){ state.xp += n; document.getElementById('xpCount').textContent = state.xp; saveState(); }
+document.getElementById('xpCount').textContent = state.xp;
+
+/* ================= CHAPTER 1: encoding preview grid ================= */
+const encodingPreview = [
+  {en:'01', name:'Basis Encoding', desc:'One classical bit per qubit, flipped with an X gate. Exact, but zero compression.'},
+  {en:'02', name:'Angle Encoding', desc:'One feature per qubit, as a rotation angle. Simple and hardware-friendly.'},
+  {en:'03', name:'Dense Angle', desc:'Two rotation gates per qubit — half the qubits for the same features.'},
+  {en:'04', name:'Amplitude Encoding', desc:'A length-2ⁿ vector packed into just n qubits\u2019 amplitudes.'},
+  {en:'05', name:'IQP Encoding', desc:'Encodes pairwise feature products into phase — believed hard to simulate classically.'},
+  {en:'06', name:'Hamiltonian Encoding', desc:'Data sets the physics itself — a Hamiltonian the qubits evolve under.'},
+  {en:'07', name:'QSample Encoding', desc:'Matches a quantum state\u2019s measurement odds to a classical probability distribution.'},
+  {en:'08', name:'QRAM', desc:'The proposed (and unsolved) architecture for loading data into superposition fast.'},
+  {en:'09', name:'Data Re-uploading', desc:'Encode the data again, and again — trading qubits for circuit depth.'},
+];
+(function(){
+  const grid = document.getElementById('encodingGrid');
+  encodingPreview.forEach(e=>{
+    const card = document.createElement('div');
+    card.className = 'enc-card';
+    card.innerHTML = '<div class="enc-inner">'
+      + '<div class="enc-face enc-front"><div class="en">'+e.en+'</div><h6>'+e.name+'</h6></div>'
+      + '<div class="enc-face enc-back">'+e.desc+'</div>'
+      + '</div>';
+    card.addEventListener('click', ()=>{ card.classList.toggle('flipped'); addXP(1); });
+    grid.appendChild(card);
+  });
+})();
+
+/* ================= CHAPTER 2: bit-to-qubit mapper ================= */
+(function(){
+  const bits = [0,0,0,0,0,0];
+  const bitRow = document.getElementById('bitRow');
+  const qubitLines = document.getElementById('qubitLines');
+  bits.forEach((b,i)=>{
+    const btn = document.createElement('button');
+    btn.className = 'bit-toggle';
+    btn.textContent = '0';
+    btn.addEventListener('click', ()=>{
+      bits[i] = bits[i] ? 0 : 1;
+      btn.textContent = bits[i];
+      btn.classList.toggle('on', bits[i]===1);
+      render();
+    });
+    bitRow.appendChild(btn);
+
+    const qline = document.createElement('div');
+    qline.className = 'qline';
+    qline.id = 'qline'+i;
+    qline.innerHTML = '<div class="qlbl">q'+i+'</div><div class="qtrack"><div class="qgatebox">X</div></div><div class="qres">|0⟩</div>';
+    qubitLines.appendChild(qline);
+  });
+  function render(){
+    bits.forEach((b,i)=>{
+      const qline = document.getElementById('qline'+i);
+      qline.classList.toggle('on', b===1);
+      qline.querySelector('.qres').textContent = b===1 ? '|1⟩' : '|0⟩';
+    });
+    document.getElementById('basisReadout').textContent = '|'+bits.join('')+'⟩';
+  }
+  render();
+})();
+
+/* ================= CHAPTER 3: angle dial ================= */
+(function(){
+  const slider = document.getElementById('angleSlider');
+  const readout = document.getElementById('angleReadout');
+  const vector = document.getElementById('angleVector');
+  const dialReadout = document.getElementById('dialReadout');
+  function update(){
+    const x = parseInt(slider.value)/100; // 0 to ~6.28
+    readout.textContent = x.toFixed(2);
+    const angleDeg = x * (180/Math.PI); // treat x as radians for the rotation
+    const rad = angleDeg * Math.PI/180;
+    const x2 = 100 + 80*Math.sin(rad);
+    const y2 = 100 - 80*Math.cos(rad);
+    vector.setAttribute('x2', x2);
+    vector.setAttribute('y2', y2);
+    const p0 = Math.round(Math.cos(rad/2)*Math.cos(rad/2)*100);
+    dialReadout.textContent = 'Ry('+x.toFixed(2)+') applied to |0\u27E9 \u2014 about '+p0+'% chance of measuring |0\u27E9';
+  }
+  slider.addEventListener('input', update);
+  update();
+})();
+
+/* ================= CHAPTER 4: dense compare bars ================= */
+(function(){
+  const wrap = document.getElementById('denseBars');
+  const ns = [8,16,32];
+  ns.forEach(n=>{
+    const row1 = document.createElement('div');
+    row1.className = 'cbrow';
+    row1.innerHTML = '<div class="cblabel">Standard \u00b7 N='+n+'</div><div class="cbtrack"><div class="cbfill standard" style="width:'+(n/32*100)+'%"></div></div><div class="cbval">'+n+' qubits</div>';
+    wrap.appendChild(row1);
+    const row2 = document.createElement('div');
+    row2.className = 'cbrow';
+    row2.innerHTML = '<div class="cblabel">Dense \u00b7 N='+n+'</div><div class="cbtrack"><div class="cbfill dense" style="width:'+(n/2/32*100)+'%"></div></div><div class="cbval">'+(n/2)+' qubits</div>';
+    wrap.appendChild(row2);
+  });
+})();
+
+/* ================= CHAPTER 5: amplitude encoder ================= */
+(function(){
+  const sliderWrap = document.getElementById('ampSliders');
+  const barsWrap = document.getElementById('ampBars');
+  const values = [3,1,4,2];
+  values.forEach((v,i)=>{
+    const col = document.createElement('div');
+    col.className = 'amp-slider-col';
+    col.innerHTML = '<input type="range" min="0" max="10" value="'+v+'" id="ampS'+i+'"><label>v'+i+'</label>';
+    sliderWrap.appendChild(col);
+    const bar = document.createElement('div');
+    bar.className = 'amp-bar';
+    bar.id = 'ampBar'+i;
+    bar.innerHTML = '<span id="ampLbl'+i+'"></span>';
+    barsWrap.appendChild(bar);
+  });
+  function renderAmp(){
+    const raw = values.map((v,i)=> parseFloat(document.getElementById('ampS'+i).value));
+    const norm = Math.sqrt(raw.reduce((s,x)=>s+x*x,0)) || 1;
+    raw.forEach((v,i)=>{
+      const amp = v/norm;
+      const pct = Math.max(4, amp*100);
+      document.getElementById('ampBar'+i).style.height = pct+'px';
+      document.getElementById('ampLbl'+i).textContent = amp.toFixed(2);
+    });
+  }
+  values.forEach((v,i)=> document.getElementById('ampS'+i).addEventListener('input', renderAmp));
+  renderAmp();
+
+  const savings = document.getElementById('qubitSavings');
+  [16,256,1024].forEach(n=>{
+    const card = document.createElement('div');
+    card.className = 'savings-card';
+    card.innerHTML = '<div class="sv">'+Math.log2(n)+'</div><div class="sl">qubits for '+n+' numbers<br>(vs '+n+' classical bits)</div>';
+    savings.appendChild(card);
+  });
+})();
+
+/* ================= CHAPTER 6: interaction graph ================= */
+let graphEdgesOn = true;
+function buildGraph(){
+  const svg = document.getElementById('graphSvg');
+  const nodes = [{x:60,y:110,l:'x\u2081'},{x:180,y:40,l:'x\u2082'},{x:300,y:110,l:'x\u2083'},{x:180,y:180,l:'x\u2084'}];
+  const edges = [[0,1],[1,2],[2,3],[3,0],[0,2]];
+  let html = '';
+  edges.forEach(e=>{
+    html += '<line class="graph-edge on" id="edge'+e[0]+'-'+e[1]+'" x1="'+nodes[e[0]].x+'" y1="'+nodes[e[0]].y+'" x2="'+nodes[e[1]].x+'" y2="'+nodes[e[1]].y+'"/>';
+  });
+  nodes.forEach((n,i)=>{
+    html += '<circle class="graph-node" cx="'+n.x+'" cy="'+n.y+'" r="20"/>';
+    html += '<text class="graph-node-label" x="'+(n.x-8)+'" y="'+(n.y+5)+'">'+n.l+'</text>';
+  });
+  svg.innerHTML = html;
+}
+buildGraph();
+function toggleGraphEdges(){
+  graphEdgesOn = !graphEdgesOn;
+  document.querySelectorAll('.graph-edge').forEach(e=> e.classList.toggle('on', graphEdgesOn));
+  document.getElementById('btnToggleEdges').classList.toggle('active', graphEdgesOn);
+  document.getElementById('btnToggleEdges').textContent = graphEdgesOn ? 'Hide Interactions (IQP)' : 'Show Interactions (IQP)';
+  addXP(1);
+}
+
+/* ================= CHAPTER 7: hamiltonian precession ================= */
+let hamAngle = 0, hamPlaying = false, hamRAF = null;
+(function(){
+  const slider = document.getElementById('hamSlider');
+  const readout = document.getElementById('hamReadout');
+  slider.addEventListener('input', ()=>{ readout.textContent = slider.value; });
+})();
+function stepHam(){
+  const speed = parseInt(document.getElementById('hamSlider').value) * 0.008;
+  hamAngle += speed;
+  const x2 = 100 + 80*Math.sin(hamAngle);
+  const y2 = 100 - 80*Math.cos(hamAngle);
+  document.getElementById('hamVector').setAttribute('x2', x2);
+  document.getElementById('hamVector').setAttribute('y2', y2);
+  if(hamPlaying) hamRAF = requestAnimationFrame(stepHam);
+}
+function toggleHamiltonianPlay(){
+  hamPlaying = !hamPlaying;
+  const btn = document.getElementById('playHamBtn');
+  btn.textContent = hamPlaying ? '\u23F8 Pause' : '\u25B6 Play';
+  btn.classList.toggle('active', hamPlaying);
+  if(hamPlaying){ addXP(2); stepHam(); } else if(hamRAF){ cancelAnimationFrame(hamRAF); }
+}
+
+/* ================= CHAPTER 8: distribution match ================= */
+(function(){
+  const N = 5;
+  let probs = [0.3,0.2,0.25,0.15,0.1];
+  const classicalWrap = document.getElementById('distClassical');
+  const quantumWrap = document.getElementById('distQuantum');
+  const sliderWrap = document.getElementById('distSliders');
+  for(let i=0;i<N;i++){
+    const cbar = document.createElement('div'); cbar.className='dist-bar classical'; cbar.id='cbar'+i; classicalWrap.appendChild(cbar);
+    const qbar = document.createElement('div'); qbar.className='dist-bar quantum'; qbar.id='qbar'+i; quantumWrap.appendChild(qbar);
+    const s = document.createElement('input'); s.type='range'; s.min='1'; s.max='50'; s.value=Math.round(probs[i]*100); s.id='dslider'+i;
+    sliderWrap.appendChild(s);
+    s.addEventListener('input', renderDist);
+  }
+  function renderDist(){
+    const raw = [];
+    for(let i=0;i<N;i++) raw.push(parseFloat(document.getElementById('dslider'+i).value));
+    const sum = raw.reduce((a,b)=>a+b,0) || 1;
+    for(let i=0;i<N;i++){
+      const p = raw[i]/sum;
+      const pct = Math.max(4, p*100*2.1);
+      document.getElementById('cbar'+i).style.height = pct+'px';
+      document.getElementById('qbar'+i).style.height = pct+'px';
+    }
+  }
+  renderDist();
+})();
+
+/* ================= CHAPTER 9: QRAM tree + tutor ================= */
+let addrState = '00';
+function buildTree(){
+  const svg = document.getElementById('treeSvg');
+  const root = {x:180,y:20};
+  const mid = [{x:90,y:90},{x:270,y:90}];
+  const leaves = [{x:45,y:160},{x:135,y:160},{x:225,y:160},{x:315,y:160}];
+  let html = '';
+  html += '<line class="tree-edge" id="e-root-0" x1="'+root.x+'" y1="'+root.y+'" x2="'+mid[0].x+'" y2="'+mid[0].y+'"/>';
+  html += '<line class="tree-edge" id="e-root-1" x1="'+root.x+'" y1="'+root.y+'" x2="'+mid[1].x+'" y2="'+mid[1].y+'"/>';
+  html += '<line class="tree-edge" id="e-0-0" x1="'+mid[0].x+'" y1="'+mid[0].y+'" x2="'+leaves[0].x+'" y2="'+leaves[0].y+'"/>';
+  html += '<line class="tree-edge" id="e-0-1" x1="'+mid[0].x+'" y1="'+mid[0].y+'" x2="'+leaves[1].x+'" y2="'+leaves[1].y+'"/>';
+  html += '<line class="tree-edge" id="e-1-0" x1="'+mid[1].x+'" y1="'+mid[1].y+'" x2="'+leaves[2].x+'" y2="'+leaves[2].y+'"/>';
+  html += '<line class="tree-edge" id="e-1-1" x1="'+mid[1].x+'" y1="'+mid[1].y+'" x2="'+leaves[3].x+'" y2="'+leaves[3].y+'"/>';
+  html += '<circle class="tree-node" id="n-root" cx="'+root.x+'" cy="'+root.y+'" r="12"/>';
+  mid.forEach((m,i)=> html += '<circle class="tree-node" id="n-mid'+i+'" cx="'+m.x+'" cy="'+m.y+'" r="11"/>');
+  leaves.forEach((l,i)=>{
+    html += '<circle class="tree-node" id="n-leaf'+i+'" cx="'+l.x+'" cy="'+l.y+'" r="14"/>';
+    html += '<text class="graph-node-label" x="'+(l.x-14)+'" y="'+(l.y+30)+'" font-size="9">cell '+i+'</text>';
+  });
+  svg.innerHTML = html;
+}
+buildTree();
+function setAddress(addr){
+  addrState = addr;
+  document.querySelectorAll('.addr-btn').forEach(b=> b.classList.toggle('active', b.dataset.addr===addr));
+  document.querySelectorAll('.tree-node, .tree-edge').forEach(el=> el.classList.remove('lit'));
+  const firstBit = addr[0], secondBit = addr[1];
+  document.getElementById('n-root').classList.add('lit');
+  const midIdx = firstBit === '0' ? 0 : 1;
+  document.getElementById('e-root-'+midIdx).classList.add('lit');
+  document.getElementById('n-mid'+midIdx).classList.add('lit');
+  const leafIdx = midIdx*2 + (secondBit==='0'?0:1);
+  document.getElementById('e-'+midIdx+'-'+(secondBit==='0'?0:1)).classList.add('lit');
+  document.getElementById('n-leaf'+leafIdx).classList.add('lit');
+  addXP(1);
+}
+(function(){
+  const wrap = document.getElementById('addrBtns');
+  ['00','01','10','11'].forEach(addr=>{
+    const btn = document.createElement('button');
+    btn.className = 'addr-btn';
+    btn.dataset.addr = addr;
+    btn.textContent = 'address |'+addr+'\u27E9';
+    btn.addEventListener('click', ()=> setAddress(addr));
+    wrap.appendChild(btn);
+  });
+  setAddress('00');
+})();
+
+const tutorQA8 = [
+  {q:"Isn't QRAM just... RAM, but quantum?", a:"Not quite. Classical RAM retrieves one address at a time. QRAM is supposed to retrieve data from many addresses in superposition simultaneously — which is exactly what makes it so hard to build. The 'bucket-brigade' proposal routes a query down a branching tree like the one above, but keeping every branch coherent gets exponentially harder as the tree grows."},
+  {q:"If QRAM isn't built yet, how do people run QML experiments today?", a:"Mostly with small, hand-crafted datasets loaded directly via angle or basis encoding — methods from earlier in this module that don't need QRAM at all. QRAM mainly becomes a bottleneck for algorithms that assume fast access to large classical databases, like some amplitude-encoding-based proposals."},
+  {q:"Why does this matter for reading QML papers?", a:"Because a claimed speedup that assumes 'QRAM access' is a conditional result — it holds only if efficient QRAM exists. Module 7's hype-o-meter habit applies directly here: check what a paper assumes, not just what it concludes."}
+];
+(function(){
+  const qWrap = document.getElementById('tutorQuestions');
+  const answerBox = document.getElementById('tutorAnswer');
+  tutorQA8.forEach(item=>{
+    const btn = document.createElement('button');
+    btn.className = 'tutor-q-btn';
+    btn.textContent = item.q;
+    btn.addEventListener('click', ()=>{ answerBox.textContent = item.a; answerBox.classList.add('show'); addXP(2); });
+    qWrap.appendChild(btn);
+  });
+})();
+
+/* ================= CHAPTER 10: fourier-style re-upload plot ================= */
+(function(){
+  const slider = document.getElementById('layerSlider');
+  const readout = document.getElementById('layerReadout');
+  const svg = document.getElementById('fourierSvg');
+  const texts = [
+    '1 layer \u2014 a single, simple wave. Roughly what one Ry(x) rotation can express.',
+    '2 layers \u2014 a slightly richer curve. Two encoding passes, two frequency terms.',
+    '3 layers \u2014 noticeably more structure than a single qubit could express alone.',
+    '4 layers \u2014 approaching the shape of much more complex target functions.',
+    '5 layers \u2014 fine detail starting to emerge, all from the same single qubit.',
+    '6 layers \u2014 a genuinely intricate function \u2014 no extra qubits, just more passes.'
+  ];
+  function plot(layers){
+    const w = 460, h = 160, midY = 80;
+    let d = 'M 10 '+midY;
+    for(let px=10; px<=450; px+=4){
+      const t = (px-10)/440 * Math.PI*2;
+      let y = 0;
+      for(let k=1;k<=layers;k++){
+        y += Math.sin(k*t + k*0.3) / k;
+      }
+      y = y / layers * 55;
+      d += ' L '+px+' '+(midY - y);
+    }
+    svg.innerHTML = '<line x1="10" y1="80" x2="450" y2="80" stroke="var(--line)" stroke-width="1"/><path d="'+d+'" fill="none" stroke="var(--cyan)" stroke-width="2.2"/>';
+  }
+  slider.addEventListener('input', ()=>{
+    const n = parseInt(slider.value);
+    readout.textContent = n;
+    plot(n);
+    document.getElementById('layerReadoutText').textContent = texts[n-1];
+  });
+  plot(1);
+})();
+
+/* ================= quiz data ================= */
+const quizzes = {
+  ch1: [
+    {q:"What is another common name for 'data encoding' in quantum machine learning?", opts:["Quantum feature map / quantum embedding","Data compression","Classical preprocessing only","Error correction"], correct:0, explain:"These terms are used interchangeably across QML papers and courses for the same idea: turning classical data into a quantum state."},
+    {q:"Why does Dr. Okafor say the encoding choice 'changes everything downstream'?", opts:["It has no real effect on the model","It determines qubit count, circuit depth, and even how expressive the resulting model can be","It only affects file size","It's purely a cosmetic choice"], correct:1, explain:"The encoding decision sets hard constraints on qubit count, circuit depth, and the shape of the feature space the rest of the model has to work with."},
+    {q:"According to this chapter, how does encoding choice compare to the trainable circuit that follows it?", opts:["The encoding never matters as much as the trainable circuit","The encoding choice can matter as much as, or more than, the trainable circuit for a model's expressivity","Only the trainable circuit matters","Encoding and training are the same step"], correct:1, explain:"This is the chapter's central claim — research shows encoding is not a minor preprocessing footnote."}
+  ],
+  ch2: [
+    {q:"What does basis encoding do with an n-bit binary string?", opts:["Compresses it into log2(n) qubits","Maps it directly onto n qubits' computational basis states using X gates","Deletes half the bits","Converts it into a continuous rotation angle"], correct:1, explain:"Each 1-bit gets an X gate on its matching qubit; each 0-bit is left as |0\u27E9. One qubit per bit, no compression."},
+    {q:"What is the main downside of basis encoding?", opts:["It loses information","It requires exactly one qubit per classical bit, offering no compression","It cannot represent binary data","It requires QRAM"], correct:1, explain:"It's exact but qubit-hungry — a 64-bit vector needs 64 full qubits."},
+    {q:"What kind of data is basis encoding best suited for?", opts:["Continuous measurements like bond lengths","Genuinely discrete or binary data, like yes/no properties","Only image data","Only text data"], correct:1, explain:"Its all-or-nothing nature fits discrete/binary data far better than continuous measurements."}
+  ],
+  ch3: [
+    {q:"What does angle encoding do with a classical feature x?", opts:["Deletes it","Maps it onto a rotation angle applied to a qubit, e.g. Ry(x)","Converts it into a binary string","Ignores its value entirely"], correct:1, explain:"A single continuous feature becomes a single continuous rotation — the dial you turned in the visual above."},
+    {q:"What is a key practical advantage of angle encoding?", opts:["It needs the most qubits of any method","Shallow, simple circuits that are friendly to noisy near-term hardware","It requires QRAM","It only works for binary data"], correct:1, explain:"One gate per feature keeps circuits shallow — valuable when noise limits how deep a circuit can safely go."},
+    {q:"What is a limitation of angle encoding compared to amplitude encoding?", opts:["It uses too many qubits","It uses only a small slice of each qubit's available state space, making it less data-dense","It cannot be implemented on real hardware","It requires more qubits than basis encoding"], correct:1, explain:"A single rotation only explores one axis of the Bloch sphere — nowhere near the full state space a qubit could represent."}
+  ],
+  ch4: [
+    {q:"How many rotation gates does dense angle encoding typically use per qubit?", opts:["Zero","One","Two (e.g. Ry and Rz)","Four"], correct:2, explain:"Stacking Ry then Rz packs two independent features into the same qubit."},
+    {q:"What is the main benefit of dense angle encoding over standard angle encoding?", opts:["It uses twice as many qubits","It roughly halves the number of qubits needed for the same number of features","It removes the need for any gates","It only works for binary data"], correct:1, explain:"The bar comparison above shows this directly — N features need N qubits standard, but only N/2 qubits dense."},
+    {q:"What is the trade-off dense angle encoding makes to achieve this qubit savings?", opts:["No trade-off exists","A slightly deeper circuit per qubit","Loss of half the data","It only works on classical computers"], correct:1, explain:"Two gates per qubit instead of one means a modestly deeper circuit in exchange for fewer qubits."}
+  ],
+  ch5: [
+    {q:"What does amplitude encoding map a classical vector onto?", opts:["A single qubit's rotation angle","The amplitudes of a quantum state across all basis states","A binary string only","A classical file"], correct:1, explain:"Every entry of the (normalized) vector becomes the amplitude of one basis state — exactly what the sliders demonstrated."},
+    {q:"How many qubits does amplitude encoding need for a vector of length 1,024?", opts:["1024","512","10","100"], correct:2, explain:"2^10 = 1,024, so 10 qubits suffice — the savings card above shows this scaling directly."},
+    {q:"What is the major practical catch with amplitude encoding?", opts:["There is no catch, it's pure improvement","Preparing the state can require circuit depth that also scales with the vector's size, and reading data back out is limited","It cannot represent negative numbers","It only works for binary data"], correct:1, explain:"The qubit count is small, but the circuit needed to actually prepare an arbitrary state isn't free — and measurement only gives you probabilistic information back."}
+  ],
+  ch6: [
+    {q:"What makes IQP encoding different from simple angle encoding?", opts:["It uses no gates at all","It encodes pairwise products of features into phase, not just individual features","It only works with basis states","It removes the need for qubits"], correct:1, explain:"The interaction graph visual shows exactly this — edges represent feature pairs (x\u2081\u00b7x\u2082, etc.) captured as phase, not just individual nodes."},
+    {q:"Why is IQP encoding of particular research interest?", opts:["It's the simplest encoding available","It's believed to be classically hard to simulate, making it a candidate for genuine quantum advantage","It requires no quantum hardware","It always outperforms every classical method"], correct:1, explain:"This complexity-theoretic property, from Shepherd\u2013Bremner, is why it was chosen for an early real-hardware quantum-kernel demonstration."},
+    {q:"What honest caveat from Module 7 applies to IQP's 'classically hard to simulate' property?", opts:["Hard to simulate automatically means better real-world ML performance","Being hard to simulate classically doesn't automatically guarantee a practical ML advantage","It has been fully disproven","It's not actually hard to simulate"], correct:1, explain:"Complexity-theoretic hardness and practical machine-learning advantage are two different claims — conflating them is a common hype trap."}
+  ],
+  ch7: [
+    {q:"What does Hamiltonian encoding embed data into?", opts:["A binary string","The coefficients of a Hamiltonian governing the qubits' time evolution","A classical lookup table","A single rotation gate only"], correct:1, explain:"Data sets H(x), and the state evolves under e^(\u2212iH(x)t) — the precession you controlled with the slider."},
+    {q:"What kind of data is Hamiltonian encoding especially natural for?", opts:["Simple yes/no flags","Genuinely physical data like molecular interaction strengths and coupling constants","Text documents","Random noise"], correct:1, explain:"Since real Hamiltonians already describe physical systems, this is a near-literal fit for chemistry data like Maya's."},
+    {q:"What makes Hamiltonian encoding more hardware-demanding than basis or angle encoding?", opts:["It requires no gates","Simulating time evolution accurately typically needs deeper circuits","It only works on classical computers","It uses fewer qubits than any other method"], correct:1, explain:"Accurate time-evolution simulation usually requires Trotterization, which adds circuit depth compared to a single rotation gate."}
+  ],
+  ch8: [
+    {q:"What does QSample encoding aim to reproduce?", opts:["A binary string","A classical probability distribution, via matching measurement probabilities","A single continuous rotation","A Hamiltonian's exact eigenvalues"], correct:1, explain:"The dual bar chart above shows this directly — the quantum side's |amplitude|\u00b2 mirrors the classical distribution you shaped."},
+    {q:"How does QSample encoding differ from amplitude encoding?", opts:["They are identical in every way","Amplitude encoding cares about raw vector values; QSample encoding specifically targets reproducing a probability distribution upon measurement","QSample encoding cannot be implemented","Amplitude encoding only works with probabilities"], correct:1, explain:"The two are related mathematically but conceptually distinct — one is about values, the other about matching a distribution's statistics."},
+    {q:"Which state-preparation method is QSample encoding related to?", opts:["Basis flipping","The Grover\u2013Rudolph method","Data re-uploading","IQP encoding"], correct:1, explain:"Grover\u2013Rudolph is a well-known routine for preparing states that reproduce a target classical distribution."}
+  ],
+  ch9: [
+    {q:"What is QRAM designed to do?", opts:["Train quantum circuits","Load classical data into quantum superposition efficiently, using an addressing structure","Replace all classical computers","Measure quantum states"], correct:1, explain:"It's meant to retrieve data from many memory addresses in superposition — like the address tree you toggled above."},
+    {q:"Why does QRAM matter for many quantum advantage claims?", opts:["It doesn't matter at all","Many claims quietly assume efficient QRAM access as a prerequisite, an assumption that's genuinely contested","QRAM guarantees advantage regardless of assumptions","QRAM has nothing to do with data loading"], correct:1, explain:"A speedup claim that assumes QRAM is a conditional result — it only holds if that assumption is met, and today it usually isn't."},
+    {q:"What is the honest, current status of QRAM at useful scale?", opts:["Fully solved and deployed everywhere","Largely theoretical \u2014 proposed architectures scale in complexity with dataset size and remain largely unbuilt at scale","Banned by international law","Only relevant to classical computers"], correct:1, explain:"This is one of the field's genuine open problems, not a solved supporting technology."}
+  ],
+  ch10: [
+    {q:"What does data re-uploading do differently from a standard single-pass encoding?", opts:["It encodes data only once, at the very end","It repeats the data-encoding step multiple times, interleaved with trainable layers","It removes the need for encoding entirely","It only works with basis encoding"], correct:1, explain:"Encode, train, encode again, train again — repeated across layers, as the slider demo showed."},
+    {q:"What is the surprising theoretical result behind data re-uploading's power?", opts:["More layers make circuits strictly worse","Each re-uploading layer effectively adds another frequency term, letting even a single qubit approximate complex bounded functions","It only works with more than 100 qubits","It has no theoretical basis"], correct:1, explain:"This is the Schuld et al. Fourier-series result — exactly why the plotted function got richer with more layers."},
+    {q:"What is the main practical benefit of data re-uploading on today's hardware?", opts:["It requires more qubits than any other method","It boosts a circuit's expressivity without needing more qubits \u2014 useful on small NISQ devices","It eliminates the need for measurement","It only works in simulation, never on real hardware"], correct:1, explain:"When qubits are scarce, adding circuit depth (more passes) is often the only lever left to increase expressivity."}
+  ]
+};
+const finalQuiz = [
+  {q:"Which best captures why encoding is called the first, most consequential choice in a QML pipeline?", opts:["Encoding is irrelevant to model performance","The encoding choice shapes qubit count, circuit depth, and the resulting model's expressivity","Encoding only affects file naming conventions","Encoding always defaults to IQP regardless of the data"], correct:1, explain:"Chapter 1's whole point: this decision constrains everything that happens afterward."},
+  {q:"Which data type is basis encoding the most natural fit for?", opts:["Continuous floating-point measurements","Discrete binary or categorical data","Full molecular Hamiltonians","Probability distributions"], correct:1, explain:"Basis encoding's all-or-nothing X-gate mapping fits discrete data, not continuous measurements."},
+  {q:"What is the core mechanism of angle encoding?", opts:["Flipping qubits with X gates for each bit","Mapping a feature value onto a rotation angle applied to a qubit","Packing a vector into amplitudes","Evolving a qubit under a Hamiltonian"], correct:1, explain:"One feature, one rotation gate, one qubit — angle encoding's defining move."},
+  {q:"What does dense angle encoding add on top of standard angle encoding?", opts:["A second rotation gate per qubit to pack in a second feature","A requirement for QRAM","Removal of all trainable layers","A doubling of the qubit count needed"], correct:0, explain:"Stacking Ry and Rz on the same qubit is exactly how dense angle encoding halves qubit count."},
+  {q:"Why is amplitude encoding described as dramatic compression?", opts:["It deletes most of the data","A vector of length 2^n fits into just n qubits","It requires more qubits than basis encoding","It only works for single numbers"], correct:1, explain:"Exponential compression — 1,024 numbers into 10 qubits — is the headline feature, with real preparation costs as the catch."},
+  {q:"What distinguishes IQP encoding from simpler feature maps?", opts:["It ignores all features","It encodes pairwise feature products into phase, believed to be classically hard to simulate","It cannot be run on real hardware","It requires no qubits at all"], correct:1, explain:"Capturing feature interactions in phase, with a complexity-theoretic hardness argument behind it, is IQP's signature."},
+  {q:"What kind of data does Hamiltonian encoding suit especially well?", opts:["Simple binary flags","Genuinely physical quantities like molecular coupling strengths","Random noise","Text strings"], correct:1, explain:"Letting data set a Hamiltonian's parameters is a near-literal fit for physically meaningful data like Maya's chemistry."},
+  {q:"What specifically does QSample encoding aim to match?", opts:["A single rotation angle","A classical probability distribution's measurement statistics","A binary string exactly","A Hamiltonian's ground state only"], correct:1, explain:"QSample's whole purpose is making |amplitude|\u00b2 reproduce a target classical distribution."},
+  {q:"What is the honest state of QRAM today?", opts:["Fully solved and available on every quantum computer","A proposed, largely theoretical architecture that many advantage claims quietly assume","Irrelevant to quantum machine learning","Banned from research use"], correct:1, explain:"QRAM remains an open engineering problem, not a deployed supporting technology — worth flagging whenever a paper assumes it."},
+  {q:"What is data re-uploading's key trick?", opts:["Encoding data exactly once at the start of the circuit","Repeating data encoding across multiple layers interleaved with trainable gates to boost expressivity","Deleting the trainable layers entirely","Only usable with amplitude encoding"], correct:1, explain:"Repetition, not raw qubit count, is what buys extra expressivity — the module's closing idea, and it applies to every encoding covered above."}
+];
+
+/* ================= render quizzes (shared engine) ================= */
+function renderQuiz(containerId, items, chapterKey){
+  const container = document.getElementById(containerId);
+  items.forEach((item, idx)=>{
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q-item';
+    qDiv.innerHTML = '<div class="q-text">'+(idx+1)+'. '+item.q+'</div>'
+      + '<div class="q-options">'+item.opts.map((o,i)=>'<button class="q-opt" data-i="'+i+'">'+o+'</button>').join('')+'</div>'
+      + '<div class="q-explain">'+item.explain+'</div>';
+    container.appendChild(qDiv);
+    const buttons = qDiv.querySelectorAll('.q-opt');
+    const explainEl = qDiv.querySelector('.q-explain');
+    buttons.forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const i = parseInt(btn.dataset.i);
+        buttons.forEach(b=>b.disabled = true);
+        if(i === item.correct){
+          btn.classList.add('correct');
+          if(chapterKey) onCorrect(chapterKey);
+          else onFinalAnswer(idx, true);
+        } else {
+          btn.classList.add('incorrect');
+          buttons[item.correct].classList.add('correct');
+          if(chapterKey) onIncorrect(chapterKey);
+          else onFinalAnswer(idx, false);
+        }
+        explainEl.classList.add('show');
+      });
+    });
+  });
+}
+Object.keys(quizzes).forEach(key=>{ renderQuiz('quiz-'+key, quizzes[key], key); updateChapterScore(key); });
+renderQuiz('quiz-final', finalQuiz, null);
+
+function updateChapterScore(key){
+  const s = state.chapters[key];
+  document.getElementById('score-'+key).textContent = s.correct+' / '+s.total;
+}
+function onCorrect(key){
+  const s = state.chapters[key];
+  s.correct = Math.min(s.correct+1, s.total);
+  addXP(10);
+  checkChapterDone(key);
+  updateChapterScore(key);
+  saveState();
+}
+function onIncorrect(key){
+  const s = state.chapters[key];
+  s.hadMiss = true;
+  checkChapterDone(key);
+  updateChapterScore(key);
+  saveState();
+}
+let answeredCount = { ch1:0, ch2:0, ch3:0, ch4:0, ch5:0, ch6:0, ch7:0, ch8:0, ch9:0, ch10:0 };
+function checkChapterDone(key){
+  answeredCount[key]++;
+  const s = state.chapters[key];
+  if(answeredCount[key] >= s.total){
+    s.done = true;
+    const dot = document.getElementById('dot-'+key);
+    const statusEl = document.getElementById('status-'+key);
+    statusEl.classList.add('show');
+    if(s.hadMiss){
+      dot.classList.add('warn');
+      statusEl.classList.add('review');
+      statusEl.innerHTML = '\u26A0 Review suggested \u2014 you missed at least one question in this chapter.';
+    } else {
+      dot.classList.add('done');
+      statusEl.classList.add('mastered');
+      statusEl.innerHTML = '\u2713 Mastered \u2014 perfect score on this chapter.';
+      addXP(15);
+    }
+    saveState();
+  }
+}
+
+let finalAnswers = [];
+function onFinalAnswer(idx, correct){
+  finalAnswers[idx] = correct;
+  if(finalAnswers.filter(a=>a!==undefined).length === finalQuiz.length){
+    showFinalResult();
+  }
+}
+function showFinalResult(){
+  const correctCount = finalAnswers.filter(a=>a===true).length;
+  const pct = Math.round((correctCount/finalQuiz.length)*100);
+  document.getElementById('resultScore').textContent = pct+'%';
+  document.getElementById('resultDetail').textContent = correctCount+' / '+finalQuiz.length+' correct';
+  const badge = document.getElementById('resultBadge');
+  const pass = pct >= 70;
+  badge.textContent = pass ? 'Passed' : 'Retry Recommended';
+  badge.className = 'result-badge ' + (pass ? 'pass' : 'retry');
+  addXP(correctCount*10 + (pass?25:0));
+
+  const weakChapters = Object.keys(state.chapters).filter(k => state.chapters[k].hadMiss);
+  const wrap = document.getElementById('recommendWrap');
+  if(weakChapters.length === 0 && pass){
+    wrap.innerHTML = '<div class="callout" style="margin-top:4px;"><b>Great work.</b> No flagged chapters and a passing assessment score \u2014 you are ready for Module 9: Variational Quantum Circuits &amp; Core QML Algorithms.</div>';
+  } else {
+    const names = { ch1:"Why Encoding Is Everything", ch2:"Basis Encoding", ch3:"Angle Encoding", ch4:"Dense Angle Encoding", ch5:"Amplitude Encoding", ch6:"IQP Encoding", ch7:"Hamiltonian Encoding", ch8:"QSample Encoding", ch9:"QRAM", ch10:"Data Re-uploading" };
+    let html = '<div class="visual-label" style="margin-top:18px;">Recommended Review</div><ul class="recommend-list">';
+    weakChapters.forEach(k=> html += '<li>\u21BA Revisit <b>'+names[k]+'</b> \u2014 a quick-check answer there was missed.</li>');
+    if(!pass){ html += '<li>\u21BA Your assessment score was below 70% \u2014 consider re-reading the callout boxes at the end of each chapter before continuing.</li>'; }
+    html += '</ul>';
+    wrap.innerHTML = html;
+  }
+  document.getElementById('resultPanel').classList.add('show');
+  document.getElementById('dot-final').classList.add(pass ? 'done' : 'warn');
+  state.finalDone = true;
+  saveState();
+}
+
+/* ---------------- scrollspy + progress bar ---------------- */
+const sections = document.querySelectorAll('.chapter');
+const sideLinks = document.querySelectorAll('.side-list a');
+const spyObserver = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      sideLinks.forEach(a=>a.classList.remove('active'));
+      const link = document.querySelector('.side-list a[data-target="'+entry.target.id+'"]');
+      if(link) link.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s=>spyObserver.observe(s));
+
+window.addEventListener('scroll', ()=>{
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  document.getElementById('progressFill').style.width = scrolled+'%';
+});
+
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+},{threshold:0.08});
+revealEls.forEach(el=>io.observe(el));
+
+/* ---------------- prev/next module nav, from the shared registry ---------------- */
+(function(){
+  const { prev, next } = qmlGetAdjacentModules(8);
+  const wrap = document.getElementById('moduleNav');
+  function cardHTML(mod, dir){
+    if(!mod){
+      return '<div class="mn-card disabled '+dir+'"><span class="mn-eyebrow">'+(dir==='next'?'Up Next':'Previous')+'</span><span class="mn-title">\u2014 none \u2014</span></div>';
+    }
+    const available = !!mod.file;
+    const arrow = dir==='prev' ? '\u2190 ' : '';
+    const arrowEnd = dir==='next' ? ' \u2192' : '';
+    const eyebrow = (dir==='prev' ? 'Previous \u2014 Module '+mod.id : 'Up Next \u2014 Module '+mod.id) + (available ? '' : ' (Coming Soon)');
+    if(available){
+      return '<a class="mn-card enabled '+dir+'" href="'+mod.file+'">'
+        + '<span class="mn-eyebrow">'+eyebrow+'</span>'
+        + '<span class="mn-title">'+arrow+mod.title+arrowEnd+'</span>'
+        + '<span class="mn-arrow">Open tutorial</span>'
+        + '</a>';
+    }
+    return '<div class="mn-card disabled '+dir+'">'
+      + '<span class="mn-eyebrow">'+eyebrow+'</span>'
+      + '<span class="mn-title">'+mod.title+'</span>'
+      + '<span class="mn-arrow">Not published yet</span>'
+      + '</div>';
+  }
+  wrap.innerHTML = cardHTML(prev,'prev') + cardHTML(next,'next');
+
+  const continueBtn = document.getElementById('continueBtn');
+  if(continueBtn){
+    if(next && next.file){
+      continueBtn.href = next.file;
+      continueBtn.textContent = 'Continue to Module '+next.id+' \u2192';
+    } else if(next){
+      continueBtn.href = 'index.html#curriculum';
+      continueBtn.textContent = 'Module '+next.id+' — Coming Soon';
+      continueBtn.style.opacity = '0.6';
+    }
+  }
+})();
+</script>
+
+</body>
+</html>

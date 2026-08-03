@@ -5,7 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Quantum Machine Learning — Interactive Learning Platform</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.1/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="modules-registry.js"></script>
 <style>
 :root{
   --bg:#070b14;
@@ -65,10 +67,31 @@ header{
   max-width:1280px; margin:0 auto; padding:16px 32px;
   display:flex; align-items:center; justify-content:space-between;
 }
-.logo{
+/* .logo{
   font-family:var(--mono); font-weight:700; font-size:15px;
   color:var(--cyan); border:1px solid var(--line-strong); border-radius:8px;
   padding:6px 12px; letter-spacing:0.5px; white-space:nowrap;
+} */
+.logo{
+    font-family:var(--mono);
+    font-weight:700;
+    font-size:15px;
+    color:var(--cyan);
+    border:1px solid var(--line-strong);
+    border-radius:8px;
+    padding:6px 12px;
+    letter-spacing:.5px;
+    white-space:nowrap;
+
+    text-decoration:none;
+    display:inline-block;
+    transition:.25s;
+}
+
+.logo:hover{
+    color:white;
+    border-color:var(--cyan);
+    box-shadow:0 0 18px rgba(90,209,230,.25);
 }
 .logo span{color:var(--ink-faint);}
 nav ul{list-style:none; display:flex; gap:30px;}
@@ -265,6 +288,14 @@ section{position:relative; z-index:1;}
 .module p{font-size:12.5px; color:var(--ink-faint); line-height:1.5; flex-grow:1;}
 .module .mfoot{font-family:var(--mono); font-size:10px; letter-spacing:0.05em; text-transform:uppercase; color:var(--ink-faint); display:flex; justify-content:space-between; align-items:center;}
 .status-dot{width:6px; height:6px; border-radius:50%; background:#3a4a68; display:inline-block; margin-right:5px;}
+.status-dot.dot-live{background:var(--cyan); box-shadow:0 0 6px var(--cyan);}
+.status-dot.dot-progress{background:var(--amber); box-shadow:0 0 6px var(--amber);}
+.status-dot.dot-mastered{background:var(--green); box-shadow:0 0 6px var(--green);}
+.module[data-module]{position:relative;}
+.module.live-linkable{cursor:pointer;}
+.module.live-linkable:hover{background:var(--panel-2);}
+.mini-link{display:inline-block; margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--cyan); text-decoration:none; letter-spacing:0.03em;}
+.mini-link:hover{text-decoration:underline;}
 @media (max-width:900px){.module-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:560px){.module-grid{grid-template-columns:1fr;}}
 
@@ -325,9 +356,11 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
 
 <header>
   <div class="nav-wrap">
-    <div class="logo">{Schrödinger's Squad}<span></span></div>
+    <!-- <div class="logo">{QML}<span></span></div> -->
+     <a href="#home" class="logo">{QML}<span></span></a>
     <nav>
       <ul>
+        <li><a href="#home">Home</a></li>
         <li><a href="#roadmap">Roadmap</a></li>
         <li><a href="#curriculum">Curriculum</a></li>
         <li><a href="#platform">Platform</a></li>
@@ -336,12 +369,14 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
       </ul>
     </nav>
     <div class="nav-cta">
+      <a href="progress-hub.html" class="btn btn-ghost" style="padding:9px 16px; font-size:13px;">My Progress</a>
       <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
-<section class="hero">
+<!-- <section class="hero"> -->
+<section id="home" class="hero">
   <div>
     <div class="eyebrow"><span class="dot"></span>AI-POWERED · INTERACTIVE · OPEN-SOURCE EDUCATION</div>
     <h1 class="headline">Quantum Machine<br>Learning, <em>mapped</em><br>end to end.</h1>
@@ -486,9 +521,9 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
           <div class="phase-body"><div class="phase-body-inner">
             <div class="phase-desc">Not part of the core WISER curriculum, but recommended before Level 1 if vectors, complex numbers, or Python are rusty.</div>
             <div class="mod-list">
-              <div class="mod-row"><div class="mid">P.1</div><div><h5>Linear Algebra &amp; Vector Spaces</h5><div class="mtopics">Vectors, matrices, tensor products, eigenvalues — the notation quantum computing runs on.</div></div></div>
-              <div class="mod-row"><div class="mid">P.2</div><div><h5>Complex Numbers &amp; Dirac Notation Primer</h5><div class="mtopics">Amplitudes, phases, bra-ket notation before it appears in Module 5.</div></div></div>
-              <div class="mod-row"><div class="mid">P.3</div><div><h5>Python &amp; NumPy for Scientific Computing</h5><div class="mtopics">Array operations, plotting, and the coding habits used in every lab.</div></div></div>
+              <a class="mod-row" href="primer-tutorial.html#ch1" style="text-decoration:none; color:inherit; cursor:pointer;"><div class="mid">P.1</div><div><h5>Linear Algebra &amp; Vector Spaces</h5><div class="mtopics">Vectors, matrices, tensor products, eigenvalues — the notation quantum computing runs on.</div></div></a>
+              <a class="mod-row" href="primer-tutorial.html#ch2" style="text-decoration:none; color:inherit; cursor:pointer;"><div class="mid">P.2</div><div><h5>Complex Numbers &amp; Dirac Notation Primer</h5><div class="mtopics">Amplitudes, phases, bra-ket notation before it appears in Module 5.</div></div></a>
+              <a class="mod-row" href="primer-tutorial.html#ch3" style="text-decoration:none; color:inherit; cursor:pointer;"><div class="mid">P.3</div><div><h5>Python &amp; NumPy for Scientific Computing</h5><div class="mtopics">Array operations, plotting, and the coding habits used in every lab.</div></div></a>
             </div>
           </div></div>
         </div>
@@ -584,35 +619,35 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
     <div class="curriculum-grid reveal">
       <div class="phase-block-head"><span class="pn">PREREQUISITE</span><h3>Primer (Optional)</h3></div>
       <div class="module-grid">
-        <div class="module"><span class="mnum">P.1</span><h4>Linear Algebra &amp; Vector Spaces</h4><p>Vectors, matrices, tensor products, eigenvalues.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
-        <div class="module"><span class="mnum">P.2</span><h4>Complex Numbers &amp; Dirac Notation</h4><p>Amplitudes, phases, and bra-ket notation.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
-        <div class="module"><span class="mnum">P.3</span><h4>Python &amp; NumPy Primer</h4><p>Array operations and plotting for every lab ahead.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
+        <div class="module" data-primer="ch1"><span class="mnum">P.1</span><h4>Linear Algebra &amp; Vector Spaces</h4><p>Vectors, matrices, tensor products, eigenvalues.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
+        <div class="module" data-primer="ch2"><span class="mnum">P.2</span><h4>Complex Numbers &amp; Dirac Notation</h4><p>Amplitudes, phases, and bra-ket notation.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
+        <div class="module" data-primer="ch3"><span class="mnum">P.3</span><h4>Python &amp; NumPy Primer</h4><p>Array operations and plotting for every lab ahead.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Optional</span></div></div>
       </div>
 
       <div class="phase-block-head"><span class="pn">LEVEL 01 · BEGINNER</span><h3>Foundations of AI, ML &amp; Quantum Computing</h3></div>
       <div class="module-grid">
-        <div class="module"><span class="mnum">1</span><h4>Introduction to Artificial Intelligence</h4><p>History, types, applications, and the future of AI.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
-        <div class="module"><span class="mnum">2</span><h4>Why Machine Learning?</h4><p>From rule-based programming to learning from data.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
-        <div class="module"><span class="mnum">3</span><h4>Classical Machine Learning</h4><p>Regression, classification, trees, SVMs, neural nets.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
-        <div class="module"><span class="mnum">4</span><h4>Why Quantum Computing?</h4><p>Qubits, superposition, entanglement, quantum advantage.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
-        <div class="module"><span class="mnum">5</span><h4>Quantum Computing Foundations</h4><p>Gates, circuits, the Bloch sphere, and measurement.</p><div class="mfoot"><span><span class="status-dot"></span>In Progress</span><span>Beginner</span></div></div>
+        <div class="module" data-module="1"><span class="mnum">1</span><h4>Introduction to Artificial Intelligence</h4><p>History, types, applications, and the future of AI.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
+        <div class="module" data-module="2"><span class="mnum">2</span><h4>Why Machine Learning?</h4><p>From rule-based programming to learning from data.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
+        <div class="module" data-module="3"><span class="mnum">3</span><h4>Classical Machine Learning</h4><p>Regression, classification, trees, SVMs, neural nets.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
+        <div class="module" data-module="4"><span class="mnum">4</span><h4>Why Quantum Computing?</h4><p>Qubits, superposition, entanglement, quantum advantage.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
+        <div class="module" data-module="5"><span class="mnum">5</span><h4>Quantum Computing Foundations</h4><p>Gates, circuits, the Bloch sphere, and measurement.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
         <div class="module"><span class="mnum">★</span><h4>Beginner Project</h4><p>AI vs Machine Learning vs Quantum Computing.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
 
       <div class="phase-block-head"><span class="pn">LEVEL 02 · INTERMEDIATE</span><h3>Building the Bridge to QML</h3></div>
       <div class="module-grid">
-        <div class="module"><span class="mnum">6</span><h4>Intersection of ML &amp; Quantum Computing</h4><p>Hybrid quantum-classical computing and the research landscape.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
-        <div class="module"><span class="mnum">7</span><h4>Why Quantum Machine Learning?</h4><p>Complexity, high-dimensional spaces, quantum parallelism.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
-        <div class="module"><span class="mnum">8</span><h4>Quantum Data Encoding</h4><p>Basis, angle &amp; amplitude encoding, feature maps.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
-        <div class="module"><span class="mnum">9</span><h4>Variational Circuits &amp; Core QML Algorithms</h4><p>VQC, QSVM, QNN, quantum kernels, quantum PCA.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
+        <div class="module" data-module="6"><span class="mnum">6</span><h4>Intersection of ML &amp; Quantum Computing</h4><p>Hybrid quantum-classical computing and the research landscape.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
+        <div class="module" data-module="7"><span class="mnum">7</span><h4>Why Quantum Machine Learning?</h4><p>Complexity, high-dimensional spaces, quantum parallelism.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
+        <div class="module" data-module="8"><span class="mnum">8</span><h4>Quantum Data Encoding</h4><p>Basis, angle &amp; amplitude encoding, feature maps.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
+        <div class="module" data-module="9"><span class="mnum">9</span><h4>Variational Circuits &amp; Core QML Algorithms</h4><p>VQC, QSVM, QNN, quantum kernels, quantum PCA.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
         <div class="module"><span class="mnum">★</span><h4>Intermediate Project</h4><p>Classical ML vs Quantum ML, benchmarked side by side.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
 
       <div class="phase-block-head"><span class="pn">LEVEL 03 · ADVANCED</span><h3>Real-World Applications, Research &amp; Innovation</h3></div>
       <div class="module-grid">
-        <div class="module"><span class="mnum">10</span><h4>Real-World QML Applications</h4><p>Healthcare, finance, cybersecurity, climate, materials, NLP.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
-        <div class="module"><span class="mnum">11</span><h4>Advanced Quantum Machine Learning</h4><p>Quantum RL, generative models, graph neural networks.</p><div class="mfoot"><span><span class="status-dot"></span>In Progress</span><span>Advanced</span></div></div>
-        <div class="module"><span class="mnum">12</span><h4>Research &amp; Capstone Project</h4><p>Reading papers, benchmarking, responsible AI &amp; QC.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
+        <div class="module" data-module="10"><span class="mnum">10</span><h4>Real-World QML Applications</h4><p>Healthcare, finance, cybersecurity, climate, materials, NLP.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
+        <div class="module" data-module="11"><span class="mnum">11</span><h4>Advanced Quantum Machine Learning</h4><p>Quantum RL, generative models, graph neural networks.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
+        <div class="module" data-module="12"><span class="mnum">12</span><h4>Research &amp; Capstone Project</h4><p>Reading papers, benchmarking, responsible AI &amp; QC.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
         <div class="module"><span class="mnum">★</span><h4>Final Capstone</h4><p>A complete, documented QML application on real hardware.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
     </div>
@@ -632,18 +667,21 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
         <h4>Quantum Circuit Simulator</h4>
         <p>Drag-and-drop circuit builder with state-vector visualization, measurement results, and multi-qubit support.</p>
         <div class="feature-tags"><span class="chip">Qiskit</span><span class="chip">PennyLane</span></div>
+        <a href="circuit-simulator.html" class="mini-link">Open tool →</a>
       </div>
       <div class="feature-card">
         <div class="feature-icon">◐</div>
         <h4>3D Quantum Visualizations</h4>
         <p>A Bloch sphere explorer, superposition and entanglement animations, and state-evolution playback.</p>
         <div class="feature-tags"><span class="chip">Three.js</span></div>
+        <a href="bloch-sphere.html" class="mini-link">Open tool →</a>
       </div>
       <div class="feature-card">
         <div class="feature-icon">✺</div>
         <h4>AI-Powered Quantum Tutor</h4>
-        <p>Explains derivations, debugs your Qiskit code, generates practice questions, and builds a personalized study plan.</p>
-        <div class="feature-tags"><span class="chip">RAG</span><span class="chip">OpenAI API</span></div>
+        <p>Free, zero-cost tutor answering questions from every module — no API key, runs entirely in your browser.</p>
+        <div class="feature-tags"><span class="chip">Free</span><span class="chip">Client-Side Search</span></div>
+        <a href="ai-tutor.html" class="mini-link">Open tool →</a>
       </div>
       <div class="feature-card">
         <div class="feature-icon">▤</div>
@@ -745,14 +783,40 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
   </div>
 </section>
 
+<!-- <footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-brand">Schrödinger's Cats | The Open Learning Platform for Quantum Machine Learning</div>
+    <div class="social">
+      <a href=https://github.com/tanjinadnanabir#" aria-label="GitHub">GH</a>
+      <a href="https://www.linkedin.com/in/tanjinadnanabir/" aria-label="LinkedIn">in</a>
+      <a href="https://x.com/tanjinadnanabir" aria-label="X">X</a>
+      <a href="https://www.youtube.com/@tanjinadnanabir" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+</footer> -->
+
 <footer id="contact">
   <div class="footer-inner">
-    <div class="footer-brand">Schrödinger's Squad | The Open Learning Platform for Quantum Machine Learning</div>
+    <div class="footer-brand">
+      Schrödinger's Cats | The Open Learning Platform for Quantum Machine Learning
+    </div>
+
     <div class="social">
-      <a href="#" aria-label="GitHub">Git</a>
-      <a href="#" aria-label="LinkedIn">in</a>
-      <a href="#" aria-label="X">X</a>
-      <a href="#" aria-label="YouTube">YT</a>
+      <a href="https://github.com/tanjinadnanabir" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <i class="fa-brands fa-github"></i>
+      </a>
+
+      <a href="https://www.linkedin.com/in/tanjinadnanabir/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <i class="fa-brands fa-linkedin"></i>
+      </a>
+
+      <a href="https://x.com/tanjinadnanabir" target="_blank" rel="noopener noreferrer" aria-label="X">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+
+      <a href="https://www.youtube.com/@tanjinadnanabir" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <i class="fa-brands fa-youtube"></i>
+      </a>
     </div>
   </div>
 </footer>
@@ -834,6 +898,61 @@ function animate(){
   requestAnimationFrame(animate);
 }
 animate();
+
+/* ---------------- auto-wire curriculum cards to published tutorials ---------------- */
+/* Reads modules-registry.js. Any module with a real file gets turned into a live
+   link with real progress status pulled from localStorage — add a module to the
+   registry and this section updates itself, no HTML edits needed. */
+(function(){
+  if(typeof qmlGetAnalyzedModules !== 'function') return;
+  const analyzed = qmlGetAnalyzedModules();
+  document.querySelectorAll('.module[data-module]').forEach(card=>{
+    const id = parseInt(card.dataset.module, 10);
+    const mod = analyzed.find(m=>m.id===id);
+    if(!mod || !mod.available) return;
+
+    const mfootFirst = card.querySelector('.mfoot span:first-child');
+    let label = 'Available', dotClass = 'dot-live';
+    if(mod.finalDone && mod.mastered === mod.chapters){ label = 'Mastered'; dotClass = 'dot-mastered'; }
+    else if(mod.started){ label = 'In Progress'; dotClass = 'dot-progress'; }
+    if(mfootFirst){ mfootFirst.innerHTML = '<span class="status-dot '+dotClass+'"></span>'+label; }
+
+    card.classList.add('live-linkable');
+    card.addEventListener('click', ()=>{ window.location.href = mod.file; });
+
+    const link = document.createElement('a');
+    link.className = 'mini-link';
+    link.href = mod.file;
+    link.textContent = (mod.started ? 'Continue tutorial' : 'Start tutorial') + ' \u2192';
+    link.addEventListener('click', (e)=> e.stopPropagation());
+    card.appendChild(link);
+  });
+})();
+
+/* ---------------- auto-wire the Prerequisite Primer cards ---------------- */
+(function(){
+  let primerState = null;
+  try{ const saved = localStorage.getItem('qml_primer_state'); if(saved) primerState = JSON.parse(saved); }catch(e){}
+  document.querySelectorAll('.module[data-primer]').forEach(card=>{
+    const chKey = card.dataset.primer;
+    const mfootFirst = card.querySelector('.mfoot span:first-child');
+    let label = 'Available', dotClass = 'dot-live';
+    if(primerState && primerState.chapters && primerState.chapters[chKey]){
+      const ch = primerState.chapters[chKey];
+      if(ch.done && !ch.hadMiss){ label = 'Mastered'; dotClass = 'dot-mastered'; }
+      else if(ch.done || (primerState.xp||0) > 0){ label = 'In Progress'; dotClass = 'dot-progress'; }
+    }
+    if(mfootFirst){ mfootFirst.innerHTML = '<span class="status-dot '+dotClass+'"></span>'+label; }
+    card.classList.add('live-linkable');
+    card.addEventListener('click', ()=>{ window.location.href = 'primer-tutorial.html#'+chKey; });
+    const link = document.createElement('a');
+    link.className = 'mini-link';
+    link.href = 'primer-tutorial.html#'+chKey;
+    link.textContent = 'Start primer \u2192';
+    link.addEventListener('click', (e)=> e.stopPropagation());
+    card.appendChild(link);
+  });
+})();
 </script>
 
 </body>
