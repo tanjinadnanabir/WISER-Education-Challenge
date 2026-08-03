@@ -7,10 +7,10 @@
 *From Classical Machine Learning → Quantum Computing → Quantum Machine Learning*
 
 [![Website](https://img.shields.io/badge/Website-Live-00C2FF?style=for-the-badge)](https://tanjinadnanabir.github.io/WISER-Education-Challenge/)
-[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)]
-[![PennyLane](https://img.shields.io/badge/PennyLane-QML-6E56CF?style=for-the-badge)]
-[![Qiskit](https://img.shields.io/badge/Qiskit-Quantum-6929C4?style=for-the-badge)]
-[![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)]
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![PennyLane](https://img.shields.io/badge/PennyLane-QML-6E56CF?style=for-the-badge)
+![Qiskit](https://img.shields.io/badge/Qiskit-Quantum-6929C4?style=for-the-badge)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 **An AI-powered, interactive learning platform designed to bridge the gap between Artificial Intelligence and Quantum Computing through visual learning, coding labs, simulations, and an intelligent AI tutor.**
 
@@ -203,18 +203,6 @@ Licensed under the **MIT License**.
 
 ---
 
-<div align="center">
-
-## 🐈 Schrödinger's Cats
-
-### *The Open Learning Platform for Quantum Machine Learning*
-
-*"Mapping Quantum Machine Learning, end to end."*
-
-Built with ❤️ for students, researchers, educators, and the open-source community.
-
----
-
 # 🏆 WISER Education Challenge
 
 This project was developed as part of the **WISER Education Challenge**, aiming to make **Quantum Machine Learning education** more accessible, interactive, and engaging through modern web technologies and AI-assisted learning.
@@ -240,7 +228,5 @@ If you use this project for educational purposes, research, or inspiration, plea
 **Built for the WISER Education Challenge 2026** ⚛️🐈
 
 Empowering the next generation of Quantum Machine Learning learners.
-
-</div>
 
 </div>
