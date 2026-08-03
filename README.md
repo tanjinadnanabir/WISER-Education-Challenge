@@ -221,12 +221,4 @@ If you use this project for educational purposes, research, or inspiration, plea
 }
 ```
 
----
-
-<div align="center">
-
-**Built for the WISER Education Challenge 2026** ⚛️🐈
-
-Empowering the next generation of Quantum Machine Learning learners.
-
 </div>
