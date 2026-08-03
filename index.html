@@ -72,7 +72,7 @@ header{
   color:var(--cyan); border:1px solid var(--line-strong); border-radius:8px;
   padding:6px 12px; letter-spacing:0.5px; white-space:nowrap;
 } */
-.logo{
+/* .logo{
     font-family:var(--mono);
     font-weight:700;
     font-size:15px;
@@ -86,6 +86,29 @@ header{
     text-decoration:none;
     display:inline-block;
     transition:.25s;
+} */
+
+.logo{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    text-decoration:none;
+
+    transition:.3s ease;
+}
+
+.logo img{
+    height:48px;
+    width:auto;
+    display:block;
+
+    transition:.3s ease;
+}
+
+.logo:hover img{
+    transform:scale(1.06);
+    filter:drop-shadow(0 0 12px rgba(90,209,230,.45));
 }
 
 .logo:hover{
@@ -94,6 +117,7 @@ header{
     box-shadow:0 0 18px rgba(90,209,230,.25);
 }
 .logo span{color:var(--ink-faint);}
+
 nav ul{list-style:none; display:flex; gap:30px;}
 nav a{
   color:var(--ink-dim); text-decoration:none; font-size:13px; font-weight:600;
@@ -337,7 +361,32 @@ section{position:relative; z-index:1;}
 /* ---------- footer ---------- */
 footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
 .footer-inner{max-width:1280px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:24px;}
-.footer-brand{font-family:var(--mono); color:var(--ink-faint); font-size:13px;}
+.footer-brand{font-family:var(--mono); color:var(--ink-faint); font-size:13px; align-items:center; display:flex; gap:14px;}
+
+/* .footer-brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    font-weight:600;
+    color:var(--text);
+} */
+
+.footer-logo{
+    width:44px;
+    height:44px;
+    object-fit:contain;
+    transition:.3s ease;
+}
+
+.footer-logo:hover{
+    /* transform:rotate(-8deg) scale(1.08); */
+    filter:drop-shadow(0 0 10px rgba(90,209,230,.45));
+}
+
+.footer-tagline{
+    color:var(--muted);
+    font-weight:400;
+}
 .social{display:flex; gap:12px;}
 .social a{width:36px; height:36px; border-radius:8px; border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; color:var(--ink-dim); text-decoration:none; font-size:13px; transition:border-color .2s, color .2s;}
 .social a:hover{border-color:var(--cyan); color:var(--cyan);}
@@ -357,7 +406,10 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
 <header>
   <div class="nav-wrap">
     <!-- <div class="logo">{QML}<span></span></div> -->
-     <a href="#home" class="logo">{QML}<span></span></a>
+     <!-- <a href="#home" class="logo">{QML}<span></span></a> -->
+    <a href="#home" class="logo" aria-label="Schrödinger's Cats Home">
+      <img src="logo.png" alt="Schrödinger's Cats">
+    </a>
     <nav>
       <ul>
         <li><a href="#home">Home</a></li>
@@ -797,8 +849,19 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
 
 <footer id="contact">
   <div class="footer-inner">
-    <div class="footer-brand">
+    <!-- <div class="footer-brand">
       Schrödinger's Cats | The Open Learning Platform for Quantum Machine Learning
+    </div> -->
+
+    <div class="footer-brand">
+    <img src="logo.png" alt="Schrödinger's Cats Logo" class="footer-logo">
+
+      <span>
+          Schrödinger's Cats |
+          <span class="footer-tagline">
+              The Open Learning Platform for Quantum Machine Learning
+          </span>
+      </span>
     </div>
 
     <div class="social">
