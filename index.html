@@ -320,6 +320,8 @@ section{position:relative; z-index:1;}
 .module.live-linkable:hover{background:var(--panel-2);}
 .mini-link{display:inline-block; margin-top:8px; font-family:var(--mono); font-size:10.5px; color:var(--cyan); text-decoration:none; letter-spacing:0.03em;}
 .mini-link:hover{text-decoration:underline;}
+.mini-link.nb-link{color:var(--violet); margin-top:4px;}
+.mini-link.nb-link:hover{color:var(--violet);}
 @media (max-width:900px){.module-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:560px){.module-grid{grid-template-columns:1fr;}}
 
@@ -355,6 +357,7 @@ section{position:relative; z-index:1;}
 .resource-card h4{font-size:15.5px; font-weight:700; margin-bottom:8px;}
 .resource-card p{font-size:13px; color:var(--ink-dim); margin-bottom:16px;}
 .soon-badge{font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--amber); border:1px solid rgba(242,163,65,0.4); background:var(--amber-dim); padding:4px 9px; border-radius:100px; display:inline-block;}
+.live-badge{font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; color:var(--cyan); border:1px solid rgba(90,209,230,0.4); background:var(--cyan-dim); padding:4px 9px; border-radius:100px; display:inline-flex; align-items:center; gap:6px;}
 @media (max-width:900px){.resource-grid{grid-template-columns:repeat(2,1fr);}}
 @media (max-width:560px){.resource-grid{grid-template-columns:1fr;}}
 
@@ -600,7 +603,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
               <div class="mod-row"><div class="mid">M.2</div><div><h5>Why Machine Learning?</h5><div class="mtopics">Limits of traditional programming, what ML is, types of ML, the ML workflow, real-world uses.</div></div></div>
               <div class="mod-row"><div class="mid">M.3</div><div><h5>Classical Machine Learning</h5><div class="mtopics">Supervised, unsupervised &amp; reinforcement learning; regression, classification, decision trees, random forest, SVM, neural networks, deep learning.</div></div></div>
               <div class="mod-row"><div class="mid">M.4</div><div><h5>Why Quantum Computing?</h5><div class="mtopics">Limits of classical computing, qubits, superposition, entanglement, quantum advantage, real quantum hardware.</div></div></div>
-              <div class="mod-row"><div class="mid">M.5</div><div><h5>Quantum Computing Foundations</h5><div class="mtopics">Linear algebra basics, complex numbers, Dirac notation, quantum gates, circuits, the Bloch sphere, measurement.</div></div></div>
+              <div class="mod-row"><div class="mid">M.5</div><div><h5>Quantum Computing Foundations</h5><div class="mtopics">Linear algebra basics, complex numbers, Dirac notation, quantum gates, circuits, the Bloch sphere, measurement. <a href="notebooks.html#nb01" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 01 →</a></div></div></div>
             </div>
             <div class="proj-row"><b>Beginner Project</b>AI vs Machine Learning vs Quantum Computing — build simple classical and quantum examples to feel the differences between the three paradigms firsthand.</div>
           </div></div>
@@ -624,8 +627,8 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
             <div class="mod-list">
               <div class="mod-row"><div class="mid">M.6</div><div><h5>Intersection Between ML and Quantum Computing</h5><div class="mtopics">Evolution of AI and quantum computing, why combine them, hybrid quantum-classical computing, the current research landscape.</div></div></div>
               <div class="mod-row"><div class="mid">M.7</div><div><h5>Why Quantum Machine Learning?</h5><div class="mtopics">Limits of classical ML, computational complexity, high-dimensional feature spaces, quantum parallelism, potential advantage, open challenges.</div></div></div>
-              <div class="mod-row"><div class="mid">M.8</div><div><h5>Quantum Data Encoding</h5><div class="mtopics">Basis, angle &amp; amplitude encoding, feature maps, data re-uploading.</div></div></div>
-              <div class="mod-row"><div class="mid">M.9</div><div><h5>Variational Quantum Circuits &amp; Core QML Algorithms</h5><div class="mtopics">Parameterized quantum circuits, VQC, QSVM, QNN, quantum kernel methods, quantum PCA, quantum autoencoders.</div></div></div>
+              <div class="mod-row"><div class="mid">M.8</div><div><h5>Quantum Data Encoding</h5><div class="mtopics">Basis, angle &amp; amplitude encoding, feature maps, data re-uploading. <a href="notebooks.html#nb02" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 02 →</a></div></div></div>
+              <div class="mod-row"><div class="mid">M.9</div><div><h5>Variational Quantum Circuits &amp; Core QML Algorithms</h5><div class="mtopics">Parameterized quantum circuits, VQC, QSVM, QNN, quantum kernel methods, quantum PCA, quantum autoencoders. <a href="notebooks.html#nb03" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 03 →</a> <a href="notebooks.html#nb04" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 04 →</a></div></div></div>
             </div>
             <div class="proj-row"><b>Intermediate Project</b>Classical ML vs Quantum ML — implement and compare both on the same dataset, analyzing accuracy, computational cost, and scalability.</div>
           </div></div>
@@ -647,9 +650,9 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
           <div class="phase-body"><div class="phase-body-inner">
             <div class="phase-desc">The application layer and the open problems — where learners move from tutorials to original, defensible work.</div>
             <div class="mod-list">
-              <div class="mod-row"><div class="mid">M.10</div><div><h5>Real-World QML Applications</h5><div class="mtopics">Healthcare, drug discovery, finance, cybersecurity, climate science, materials discovery, computer vision, NLP.</div></div></div>
-              <div class="mod-row"><div class="mid">M.11</div><div><h5>Advanced Quantum Machine Learning</h5><div class="mtopics">Quantum reinforcement learning, quantum generative models, quantum graph neural networks, error mitigation, noise, fault-tolerant computing.</div></div></div>
-              <div class="mod-row"><div class="mid">M.12</div><div><h5>Research &amp; Capstone Project</h5><div class="mtopics">Reading QML papers, open research challenges, benchmarking quantum models, responsible AI &amp; quantum computing, future directions.</div></div></div>
+              <div class="mod-row"><div class="mid">M.10</div><div><h5>Real-World QML Applications</h5><div class="mtopics">Healthcare, drug discovery, finance, cybersecurity, climate science, materials discovery, computer vision, NLP. <a href="notebooks.html#nb07" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 07 →</a></div></div></div>
+              <div class="mod-row"><div class="mid">M.11</div><div><h5>Advanced Quantum Machine Learning</h5><div class="mtopics">Quantum reinforcement learning, quantum generative models, quantum graph neural networks, error mitigation, noise, fault-tolerant computing. <a href="notebooks.html#nb05" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 05 →</a> <a href="notebooks.html#nb06" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 06 →</a></div></div></div>
+              <div class="mod-row"><div class="mid">M.12</div><div><h5>Research &amp; Capstone Project</h5><div class="mtopics">Reading QML papers, open research challenges, benchmarking quantum models, responsible AI &amp; quantum computing, future directions. <a href="notebooks.html#nb08" class="mini-link nb-link" style="margin-top:0;">▤ Notebook 08 →</a></div></div></div>
             </div>
             <div class="proj-row"><b>Final Capstone Project</b>A complete QML application: problem definition, data preprocessing, quantum data encoding, model implementation, training &amp; evaluation, execution on a simulator or IBM Quantum hardware, and full documentation.</div>
           </div></div>
@@ -682,7 +685,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
         <div class="module" data-module="2"><span class="mnum">2</span><h4>Why Machine Learning?</h4><p>From rule-based programming to learning from data.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
         <div class="module" data-module="3"><span class="mnum">3</span><h4>Classical Machine Learning</h4><p>Regression, classification, trees, SVMs, neural nets.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
         <div class="module" data-module="4"><span class="mnum">4</span><h4>Why Quantum Computing?</h4><p>Qubits, superposition, entanglement, quantum advantage.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
-        <div class="module" data-module="5"><span class="mnum">5</span><h4>Quantum Computing Foundations</h4><p>Gates, circuits, the Bloch sphere, and measurement.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div></div>
+        <div class="module" data-module="5"><span class="mnum">5</span><h4>Quantum Computing Foundations</h4><p>Gates, circuits, the Bloch sphere, and measurement.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Beginner</span></div><a class="mini-link nb-link" href="notebooks.html#nb01" onclick="event.stopPropagation()">▤ Notebook 01 →</a></div>
         <div class="module"><span class="mnum">★</span><h4>Beginner Project</h4><p>AI vs Machine Learning vs Quantum Computing.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
 
@@ -690,16 +693,16 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
       <div class="module-grid">
         <div class="module" data-module="6"><span class="mnum">6</span><h4>Intersection of ML &amp; Quantum Computing</h4><p>Hybrid quantum-classical computing and the research landscape.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
         <div class="module" data-module="7"><span class="mnum">7</span><h4>Why Quantum Machine Learning?</h4><p>Complexity, high-dimensional spaces, quantum parallelism.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
-        <div class="module" data-module="8"><span class="mnum">8</span><h4>Quantum Data Encoding</h4><p>Basis, angle &amp; amplitude encoding, feature maps.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
-        <div class="module" data-module="9"><span class="mnum">9</span><h4>Variational Circuits &amp; Core QML Algorithms</h4><p>VQC, QSVM, QNN, quantum kernels, quantum PCA.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div></div>
+        <div class="module" data-module="8"><span class="mnum">8</span><h4>Quantum Data Encoding</h4><p>Basis, angle &amp; amplitude encoding, feature maps.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div><a class="mini-link nb-link" href="notebooks.html#nb02" onclick="event.stopPropagation()">▤ Notebook 02 →</a></div>
+        <div class="module" data-module="9"><span class="mnum">9</span><h4>Variational Circuits &amp; Core QML Algorithms</h4><p>VQC, QSVM, QNN, quantum kernels, quantum PCA.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Intermediate</span></div><a class="mini-link nb-link" href="notebooks.html#nb03" onclick="event.stopPropagation()">▤ Notebook 03 →</a><a class="mini-link nb-link" href="notebooks.html#nb04" onclick="event.stopPropagation()">▤ Notebook 04 →</a></div>
         <div class="module"><span class="mnum">★</span><h4>Intermediate Project</h4><p>Classical ML vs Quantum ML, benchmarked side by side.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
 
       <div class="phase-block-head"><span class="pn">LEVEL 03 · ADVANCED</span><h3>Real-World Applications, Research &amp; Innovation</h3></div>
       <div class="module-grid">
-        <div class="module" data-module="10"><span class="mnum">10</span><h4>Real-World QML Applications</h4><p>Healthcare, finance, cybersecurity, climate, materials, NLP.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
-        <div class="module" data-module="11"><span class="mnum">11</span><h4>Advanced Quantum Machine Learning</h4><p>Quantum RL, generative models, graph neural networks.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
-        <div class="module" data-module="12"><span class="mnum">12</span><h4>Research &amp; Capstone Project</h4><p>Reading papers, benchmarking, responsible AI &amp; QC.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div></div>
+        <div class="module" data-module="10"><span class="mnum">10</span><h4>Real-World QML Applications</h4><p>Healthcare, finance, cybersecurity, climate, materials, NLP.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div><a class="mini-link nb-link" href="notebooks.html#nb07" onclick="event.stopPropagation()">▤ Notebook 07 →</a></div>
+        <div class="module" data-module="11"><span class="mnum">11</span><h4>Advanced Quantum Machine Learning</h4><p>Quantum RL, generative models, graph neural networks.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div><a class="mini-link nb-link" href="notebooks.html#nb05" onclick="event.stopPropagation()">▤ Notebook 05 →</a><a class="mini-link nb-link" href="notebooks.html#nb06" onclick="event.stopPropagation()">▤ Notebook 06 →</a></div>
+        <div class="module" data-module="12"><span class="mnum">12</span><h4>Research &amp; Capstone Project</h4><p>Reading papers, benchmarking, responsible AI &amp; QC.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Advanced</span></div><a class="mini-link nb-link" href="notebooks.html#nb08" onclick="event.stopPropagation()">▤ Notebook 08 →</a></div>
         <div class="module"><span class="mnum">★</span><h4>Final Capstone</h4><p>A complete, documented QML application on real hardware.</p><div class="mfoot"><span><span class="status-dot"></span>Planned</span><span>Project</span></div></div>
       </div>
     </div>
@@ -740,6 +743,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
         <h4>Hands-on Coding Labs</h4>
         <p>Every concept flows Concept → Code → Execute → Visualize → Analyze in an executable notebook.</p>
         <div class="feature-tags"><span class="chip">Python</span><span class="chip">Jupyter</span></div>
+        <a href="notebooks.html" class="mini-link">Browse notebooks →</a>
       </div>
       <div class="feature-card">
         <div class="feature-icon">✓</div>
@@ -817,7 +821,8 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
         <div class="resource-icon">◈</div>
         <h4>Code Notebooks</h4>
         <p>Downloadable Jupyter notebooks for every module, from the Bloch sphere to QCNNs.</p>
-        <span class="soon-badge">Coming Soon</span>
+        <span class="live-badge"><span class="status-dot dot-live"></span>8 Available</span>
+        <a href="notebooks.html" class="mini-link" style="display:block; margin-top:12px;">Browse all notebooks →</a>
       </div>
       <div class="resource-card">
         <div class="resource-icon">▥</div>
@@ -859,7 +864,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line);}
       <span>
           Schrödinger's Cats |
           <span class="footer-tagline">
-              The Open Learning Platform for Quantum Machine Learning
+              The Open Learning Platform for Quantum Machine Learning | © 2026 Tanjin Adnan Abir. All Rights Reserved.
           </span>
       </span>
     </div>
