@@ -59,8 +59,46 @@ nav a.current{color:var(--cyan);}
 .notice{margin-top:28px; padding:14px 18px; border-radius:10px; border-left:3px solid var(--amber); background:var(--amber-dim); font-size:13px; color:var(--ink-dim); max-width:760px;}
 .notice b{color:var(--ink);}
 
+.jump-nav{display:flex; gap:18px; flex-wrap:wrap; margin-top:26px; padding-top:20px; border-top:1px solid var(--line);}
+.jump-nav a{font-family:var(--mono); font-size:11.5px; letter-spacing:0.04em; color:var(--ink-dim); text-decoration:none; display:flex; align-items:center; gap:6px; transition:color .2s;}
+.jump-nav a:hover{color:var(--cyan);}
+.jump-nav a span{color:var(--ink-faint);}
+
+.setup-section{scroll-margin-top:90px; margin-bottom:64px;}
+.setup-head{display:flex; align-items:center; gap:14px; margin-bottom:22px; flex-wrap:wrap;}
+.setup-head .level-tag{color:var(--green); border-color:rgba(94,230,160,0.4); background:var(--green-dim);}
+.setup-head h3{font-family:var(--serif); font-size:19px; font-weight:600; color:var(--ink);}
+.setup-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px; margin-bottom:22px;}
+@media (max-width:900px){.setup-grid{grid-template-columns:1fr;}}
+.setup-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px; min-width:0; overflow-wrap:break-word;}
+.setup-card .sc-badge{font-family:var(--mono); font-size:10px; letter-spacing:0.08em; text-transform:uppercase; padding:4px 10px; border-radius:100px; display:inline-block; margin-bottom:14px;}
+.setup-card.rec .sc-badge{color:var(--cyan); border:1px solid rgba(90,209,230,0.4); background:var(--cyan-dim);}
+.setup-card.alt .sc-badge{color:var(--ink-faint); border:1px solid var(--line-strong); background:transparent;}
+.setup-card h4{font-family:var(--serif); font-size:17px; font-weight:600; margin-bottom:14px; color:var(--ink);}
+.setup-card ol{margin:0 0 4px 18px; padding:0;}
+.setup-card ol li{font-size:13px; color:var(--ink-dim); margin-bottom:12px; line-height:1.55;}
+.setup-card ol li:last-child{margin-bottom:0;}
+.setup-card ol li b{color:var(--ink);}
+code.inline{font-family:var(--mono); font-size:12px; background:var(--panel-2); border:1px solid var(--line); padding:2px 6px; border-radius:4px; color:var(--cyan); white-space:nowrap;}
+pre.code-block{font-family:var(--mono); font-size:12px; background:var(--bg-2); border:1px solid var(--line-strong); border-radius:8px; padding:12px 14px; color:var(--ink); overflow-x:auto; margin:8px 0 4px; line-height:1.6; max-width:100%; width:100%; box-sizing:border-box; -webkit-overflow-scrolling:touch;}
+pre.code-block .cm{color:var(--ink-faint);}
+
+.req-table{width:100%; border-collapse:collapse; margin-bottom:8px;}
+.req-table th{font-family:var(--mono); font-size:10.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--ink-faint); text-align:left; padding:10px 14px; border-bottom:1px solid var(--line-strong);}
+.req-table td{font-size:13px; color:var(--ink-dim); padding:11px 14px; border-bottom:1px solid var(--line);}
+.req-table td:first-child{font-family:var(--mono); color:var(--cyan); white-space:nowrap;}
+.req-table tr:last-child td{border-bottom:none;}
+.req-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:8px 18px; margin-bottom:18px; overflow-x:auto;}
+
+.tips-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:14px;}
+@media (max-width:900px){.tips-grid{grid-template-columns:1fr;}}
+.tip{display:flex; gap:12px; padding:14px 16px; background:var(--panel); border:1px solid var(--line); border-radius:10px;}
+.tip .tip-icon{color:var(--amber); font-size:14px; flex-shrink:0;}
+.tip p{font-size:12.5px; color:var(--ink-dim); margin:0;}
+.tip p b{color:var(--ink);}
+
 .section-inner{max-width:1280px; margin:0 auto; padding:56px 32px 100px;}
-.level-head{display:flex; align-items:center; gap:14px; margin:52px 0 22px;}
+.level-head{display:flex; align-items:center; gap:14px; margin:52px 0 22px; scroll-margin-top:90px; flex-wrap:wrap;}
 .level-head:first-child{margin-top:0;}
 .level-tag{font-family:var(--mono); font-size:11px; letter-spacing:0.1em; text-transform:uppercase; padding:5px 13px; border-radius:100px; border:1px solid var(--line-strong); white-space:nowrap;}
 .level-tag.cyan{color:var(--cyan); border-color:rgba(90,209,230,0.4); background:var(--cyan-dim);}
@@ -71,7 +109,7 @@ nav a.current{color:var(--cyan);}
 
 .nb-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:18px;}
 @media (max-width:900px){.nb-grid{grid-template-columns:1fr;}}
-.nb-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 26px 24px; transition:transform .3s, border-color .3s; display:flex; flex-direction:column; scroll-margin-top:90px;}
+.nb-card{background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:26px 26px 24px; transition:transform .3s, border-color .3s; display:flex; flex-direction:column; scroll-margin-top:90px; min-width:0;}
 .nb-card:hover{transform:translateY(-5px); border-color:var(--line-strong);}
 .nb-top{display:flex; align-items:flex-start; justify-content:space-between; gap:14px; margin-bottom:12px;}
 .nb-num{font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.08em;}
@@ -138,11 +176,82 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line); position:relati
     <span class="chip">8 Notebooks</span>
   </div>
   <div class="notice"><b>Honest by design:</b> every result in these notebooks is real, executed output — including the ones where a classical baseline wins. Several notebooks show quantum methods matching, not beating, classical ML, which is an accurate reflection of where the field stands today, not a bug in the code.</div>
+  <div class="jump-nav">
+    <a href="#setup"><span>↓</span>Setup &amp; How to Run</a>
+    <a href="#beginner"><span>↓</span>Beginner</a>
+    <a href="#intermediate"><span>↓</span>Intermediate</a>
+    <a href="#advanced"><span>↓</span>Advanced</a>
+  </div>
 </div>
 
 <div class="section-inner">
 
-  <div class="level-head"><span class="level-tag cyan">Level 1 · Beginner</span><h3>Getting Comfortable with Qubits</h3><span class="lsub">Companion to Module 5</span></div>
+  <div class="setup-section" id="setup">
+    <div class="setup-head"><span class="level-tag">Start Here</span><h3>Setup &amp; How to Run</h3></div>
+
+    <div class="setup-grid">
+      <div class="setup-card rec">
+        <span class="sc-badge">Recommended · Zero Install</span>
+        <h4>Option A — Google Colab</h4>
+        <ol>
+          <li>Click <b>Open in Colab</b> on any notebook card below.</li>
+          <li>Colab doesn't come with quantum libraries preinstalled, so run this as the <b>very first cell</b>, before anything else, and wait for it to finish:
+            <pre class="code-block"><span class="cm"># run this first in Colab</span>
+!pip install pennylane qiskit qiskit-aer \
+    scikit-learn matplotlib numpy --quiet</pre>
+          </li>
+          <li>Then <b>Runtime → Run all</b>, or run each cell top to bottom with <code class="inline">Shift + Enter</code>.</li>
+          <li>To keep your edits, go to <b>File → Save a copy in Drive</b> — the original link stays untouched for the next person.</li>
+        </ol>
+      </div>
+
+      <div class="setup-card alt">
+        <span class="sc-badge">Local Setup</span>
+        <h4>Option B — Run in Jupyter Locally</h4>
+        <ol>
+          <li>Requires <b>Python 3.9+</b>. Check with <code class="inline">python3 --version</code>.</li>
+          <li>Create and activate a virtual environment (recommended, keeps this separate from other projects):
+            <pre class="code-block">python3 -m venv qml-env
+<span class="cm"># macOS / Linux</span>
+source qml-env/bin/activate
+<span class="cm"># Windows</span>
+qml-env\Scripts\activate</pre>
+          </li>
+          <li>Install the required libraries:
+            <pre class="code-block">pip install pennylane qiskit qiskit-aer \
+    scikit-learn matplotlib numpy jupyter</pre>
+          </li>
+          <li>Click <b>Download .ipynb</b> on any notebook below, then launch Jupyter from that folder:
+            <pre class="code-block">jupyter notebook</pre>
+          </li>
+          <li>Open the downloaded file and run cells top to bottom (<b>Cell → Run All</b>).</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="req-card">
+      <table class="req-table">
+        <tr><th>Library</th><th>Used for</th><th>Install</th></tr>
+        <tr><td>pennylane</td><td>Quantum circuits, autodiff, QML training (Notebooks 02–08)</td><td><code class="inline">pip install pennylane</code></td></tr>
+        <tr><td>qiskit</td><td>Circuit basics, Bloch sphere, statevectors (Notebook 01, 06)</td><td><code class="inline">pip install qiskit</code></td></tr>
+        <tr><td>qiskit-aer</td><td>Simulator backend + noise models (Notebook 01, 06)</td><td><code class="inline">pip install qiskit-aer</code></td></tr>
+        <tr><td>scikit-learn</td><td>Datasets, classical SVM/logistic regression baselines, PCA</td><td><code class="inline">pip install scikit-learn</code></td></tr>
+        <tr><td>matplotlib</td><td>All plots and visualizations</td><td><code class="inline">pip install matplotlib</code></td></tr>
+        <tr><td>numpy</td><td>Array math throughout every notebook</td><td><code class="inline">pip install numpy</code></td></tr>
+        <tr><td>jupyter</td><td>Only needed for Option B (local); Colab already has it</td><td><code class="inline">pip install jupyter</code></td></tr>
+      </table>
+    </div>
+    <p style="font-size:12px; color:var(--ink-faint); margin-bottom:28px;">All commands above install the same set of packages — <code class="inline">pennylane</code>, <code class="inline">qiskit</code>, <code class="inline">qiskit-aer</code>, <code class="inline">scikit-learn</code>, <code class="inline">matplotlib</code>, <code class="inline">numpy</code> — Option B adds <code class="inline">jupyter</code> since Colab already includes it.</p>
+
+    <div class="tips-grid">
+      <div class="tip"><span class="tip-icon">▸</span><p><b>Run cells top to bottom.</b> Later cells reuse variables defined earlier — skipping around out of order will throw <code class="inline">NameError</code>.</p></div>
+      <div class="tip"><span class="tip-icon">▸</span><p><b>Training cells take time.</b> Notebooks 03, 05, 07 &amp; 08 include real training loops — anywhere from a few seconds to ~1–2 minutes per cell is normal for a quantum simulator.</p></div>
+      <div class="tip"><span class="tip-icon">▸</span><p><b>Numbers may vary slightly.</b> Every notebook uses a fixed random seed, but tiny differences across library versions (PennyLane/Qiskit updates) are normal and don't indicate a broken notebook.</p></div>
+      <div class="tip"><span class="tip-icon">▸</span><p><b>Built and tested with:</b> PennyLane 0.45, Qiskit 2.5, scikit-learn 1.8, NumPy 2.4. Newer versions should work fine; if something breaks, pinning to these versions is a safe fallback.</p></div>
+    </div>
+  </div>
+
+  <div class="level-head" id="beginner"><span class="level-tag cyan">Level 1 · Beginner</span><h3>Getting Comfortable with Qubits</h3><span class="lsub">Companion to Module 5</span></div>
   <div class="nb-grid">
     <div class="nb-card" id="nb01">
       <div class="nb-top"><span class="nb-num">NOTEBOOK 01</span><span class="nb-mod-tag">Module 5</span></div>
@@ -156,7 +265,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line); position:relati
     </div>
   </div>
 
-  <div class="level-head"><span class="level-tag violet">Level 2 · Intermediate</span><h3>Encoding Data &amp; Core QML Algorithms</h3><span class="lsub">Companion to Modules 8 &amp; 9</span></div>
+  <div class="level-head" id="intermediate"><span class="level-tag violet">Level 2 · Intermediate</span><h3>Encoding Data &amp; Core QML Algorithms</h3><span class="lsub">Companion to Modules 8 &amp; 9</span></div>
   <div class="nb-grid">
     <div class="nb-card" id="nb02">
       <div class="nb-top"><span class="nb-num">NOTEBOOK 02</span><span class="nb-mod-tag">Module 8</span></div>
@@ -190,7 +299,7 @@ footer{padding:60px 32px 40px; border-top:1px solid var(--line); position:relati
     </div>
   </div>
 
-  <div class="level-head"><span class="level-tag amber">Level 3 · Advanced</span><h3>Advanced Architectures, Noise &amp; Real-World Use</h3><span class="lsub">Companion to Modules 10, 11 &amp; 12</span></div>
+  <div class="level-head" id="advanced"><span class="level-tag amber">Level 3 · Advanced</span><h3>Advanced Architectures, Noise &amp; Real-World Use</h3><span class="lsub">Companion to Modules 10, 11 &amp; 12</span></div>
   <div class="nb-grid">
     <div class="nb-card" id="nb05">
       <div class="nb-top"><span class="nb-num">NOTEBOOK 05</span><span class="nb-mod-tag">Module 11</span></div>
