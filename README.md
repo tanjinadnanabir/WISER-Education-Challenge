@@ -182,18 +182,18 @@ Visit the platform:
 
 ---
 
-# 🤝 Contributing
+# 🤝 Contributions
 
-Contributions are welcome!
+Tanjin Adnan Abir
+- Application Design [ALL PAGES]
+- Platform Features Integration
+- Tutorial Notebooks
+- Module 5 - 12
+- GitHub Repo Settings and Deployment
 
-You can contribute by:
-
-- Adding tutorials
-- Improving documentation
-- Creating coding exercises
-- Developing simulations
-- Fixing bugs
-- Suggesting new learning modules
+Vanamali Vamsi Kiran 
+- Primer, Module 1 - 4
+- Tutorial Notebooks 1 - 2
 
 ---
 
