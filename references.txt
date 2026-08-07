@@ -1,0 +1,2 @@
+1. Pennylane Website: https://pennylane.ai/
+2. IBM Quantum Platform: https://quantum.cloud.ibm.com/
