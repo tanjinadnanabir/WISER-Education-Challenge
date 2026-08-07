@@ -16,6 +16,8 @@
 
 🌐 **Live Demo:** https://tanjinadnanabir.github.io/WISER-Education-Challenge/
 
+**Video Demo:** https://tinyurl.com/y72s62mn
+
 </div>
 
 ---
@@ -184,14 +186,14 @@ Visit the platform:
 
 # 🤝 Contributions
 
-Tanjin Adnan Abir
+**Tanjin Adnan Abir**
 - Application Design [ALL PAGES]
 - Platform Features Integration
 - Tutorial Notebooks
 - Module 5 - 12
 - GitHub Repo Settings and Deployment
 
-Vanamali Vamsi Kiran 
+**Vanamali Vamsi Kiran**
 - Primer, Module 1 - 4
 - Tutorial Notebooks 1 - 2
 
@@ -213,7 +215,7 @@ If you use this project for educational purposes, research, or inspiration, plea
 
 ```bibtex
 @misc{schrodingerscats2026,
-  author       = {Tanjin Adnan Abir},
+  author       = {Tanjin Adnan Abir, Vanamali Vamsi Kiran},
   title        = {Schrödinger's Cats: The Open Learning Platform for Quantum Machine Learning},
   year         = {2026},
   howpublished = {\url{https://tanjinadnanabir.github.io/WISER-Education-Challenge/}},
